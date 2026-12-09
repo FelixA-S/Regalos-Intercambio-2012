@@ -5,10 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Amigo Secreto "Los de Siempre" 2012</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
     :root { color-scheme: light; }
-    body { background: #faf9f7; }
+    body { background: #faf9f7; font-family: system-ui, -apple-system, sans-serif; }
     .soft-shadow { box-shadow: 0 14px 40px rgba(31, 41, 55, .055); }
     .step { animation: appear .28s ease-out; }
     .person-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
@@ -34,7 +33,7 @@
 
     <!-- VISTA PRINCIPAL -->
     <div id="vista-principal">
-      <!-- Paso 1: participante y cantidad -->
+      <!-- Paso 1 -->
       <section id="paso-inicio" class="step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
         <div class="flex items-center gap-2 mb-3">
           <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 grid place-items-center text-xs font-bold">1</span>
@@ -63,7 +62,7 @@
         </form>
       </section>
 
-      <!-- Paso 2: registrar deseos uno por uno -->
+      <!-- Paso 2 -->
       <section id="paso-regalos" class="step hidden max-w-2xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
         <div class="flex items-start justify-between gap-3 mb-5">
           <div>
@@ -147,12 +146,12 @@
         </div>
 
         <div id="lista-participantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div class="col-span-full bg-white rounded-2xl p-6 text-center text-slate-400">Cargando participantes...</div>
+          <div class="col-span-full bg-white rounded-2xl p-6 text-center text-slate-400">Iniciando carga...</div>
         </div>
       </section>
     </div>
 
-    <!-- NUEVA SESIÓN / VISTA DEDICADA DEL PARTICIPANTE SELECCIONADO -->
+    <!-- VISTA DEDICADA DEL PARTICIPANTE -->
     <section id="vista-detalle" class="hidden step max-w-4xl mx-auto">
       <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <button id="btn-volver-inicio" type="button"
@@ -202,7 +201,8 @@
   const SUPABASE_URL = 'https://oxpwytatrkzdzmjvbehy.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94cHd5dGF0cmt6ZHptanZiZWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODQxNTMsImV4cCI6MjExMjM2MDE1M30.aM4hz2KbtRCkHYNHzgqnvTiYoqjMtD6qytAbyZhjn3g';
 
-  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const REST_BASE = `${SUPABASE_URL}/rest/v1/regalos`;
+  const STORAGE_BASE = `${SUPABASE_URL}/storage/v1`;
 
   const $ = (id) => document.getElementById(id);
   let participanteActual = '';
@@ -211,11 +211,28 @@
   let gruposParticipantes = new Map();
   let claveDetalleAbierto = null;
 
-  function conTimeout(promesa, ms = 10000, mensaje = 'La conexión tardó demasiado. Inténtalo de nuevo.') {
-    return Promise.race([
-      promesa,
-      new Promise((_, reject) => setTimeout(() => reject(new Error(mensaje)), ms))
-    ]);
+  function headersSupabase(extra = {}) {
+    return {
+      'apikey': SUPABASE_ANON_KEY,
+      'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+      ...extra
+    };
+  }
+
+  async function fetchConTimeout(url, opciones = {}, ms = 10000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), ms);
+    try {
+      const resp = await fetch(url, { ...opciones, signal: controller.signal });
+      clearTimeout(timer);
+      return resp;
+    } catch (err) {
+      clearTimeout(timer);
+      if (err.name === 'AbortError') {
+        throw new Error('Tiempo de espera agotado (10s). Verifica tu conexión o si Supabase está activo.');
+      }
+      throw new Error('Error de red: ' + (err.message || 'No se pudo conectar con Supabase'));
+    }
   }
 
   function normalizarNombre(texto) {
@@ -302,7 +319,6 @@
     $('nombre-participante').focus();
   });
 
-  // Eliminar tarjeta completa (todos los deseos de este participante)
   $('btn-eliminar-tarjeta').addEventListener('click', async () => {
     if (!claveDetalleAbierto || !gruposParticipantes.has(claveDetalleAbierto)) return;
     const grupo = gruposParticipantes.get(claveDetalleAbierto);
@@ -317,21 +333,26 @@
 
     try {
       const ids = grupo.regalos.map(r => r.id).filter(Boolean);
-      const { error } = await conTimeout(
-        ids.length > 0
-          ? db.from('regalos').delete().in('id', ids)
-          : db.from('regalos').eq('participante', grupo.nombre).delete(),
-        10000,
-        'La eliminación tardó demasiado. Inténtalo de nuevo.'
-      );
-      if (error) throw error;
+      const urlDelete = ids.length > 0
+        ? `${REST_BASE}?id=in.(${ids.map(encodeURIComponent).join(',')})`
+        : `${REST_BASE}?participante=eq.${encodeURIComponent(grupo.nombre)}`;
+
+      const resp = await fetchConTimeout(urlDelete, {
+        method: 'DELETE',
+        headers: headersSupabase({ 'Prefer': 'return=minimal' })
+      }, 10000);
+
+      if (!resp.ok) {
+        const detalle = await resp.text();
+        throw new Error(`HTTP ${resp.status}: ${detalle}`);
+      }
 
       notificar(`Tarjeta de ${grupo.nombre} eliminada.`);
       cerrarSesionParticipante(true);
       await cargarListas();
     } catch (err) {
       console.error(err);
-      alert('No se pudo eliminar la tarjeta: ' + (err.message || 'Error desconocido'));
+      alert('No se pudo eliminar la tarjeta: ' + err.message);
     } finally {
       boton.disabled = false;
       boton.textContent = '🗑 Eliminar tarjeta';
@@ -366,19 +387,4 @@
     $('nombre-actual').textContent = participanteActual;
     $('contador').textContent = `0 de ${cantidadDeseos}`;
     $('progreso').style.width = '0%';
-    $('form-regalo-wrap').classList.remove('hidden');
-    $('fin-regalos').classList.add('hidden');
-    $('titulo').value = '';
-    $('foto').value = '';
-    $('enlace').value = '';
-    $('notas').value = '';
-    limpiarError();
-    actualizarPasoRegalo();
-    cambiarPaso('paso-regalos');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  function actualizarPasoRegalo() {
-    $('contador').textContent = `${deseosGuardados} de ${cantidadDeseos}`;
-    $('progreso').style.width = `${(deseosGuardados / cantidadDeseos) * 100}%`;
-    $('numero-regalo').textContent = `Regalo ${deseosGuard
+    $('form-regalo-wrap').classList.remove('hidden'

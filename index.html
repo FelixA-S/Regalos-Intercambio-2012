@@ -213,9 +213,14 @@
         <button id="btn-volver" type="button" class="text-sm font-bold bg-white/95 border border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300 rounded-2xl px-4 py-2.5 shadow-sm transition">
           ← Volver a las listas
         </button>
-        <button id="btn-eliminar-tarjeta" type="button" class="text-sm font-bold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white rounded-2xl px-4 py-2.5 transition">
-          🗑️ Eliminar tarjeta
-        </button>
+        <div id="controles-dueno" class="hidden flex-wrap items-center gap-2">
+          <button id="btn-abrir-agregar-deseo" type="button" class="text-sm font-bold bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-600 hover:text-white rounded-2xl px-4 py-2.5 transition">
+            ➕ Añadir regalo
+          </button>
+          <button id="btn-eliminar-tarjeta" type="button" class="text-sm font-bold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white rounded-2xl px-4 py-2.5 transition">
+            🗑️ Eliminar tarjeta
+          </button>
+        </div>
       </div>
 
       <div class="glass-card border border-white rounded-3xl p-5 sm:p-8">
@@ -242,22 +247,32 @@
     </footer>
   </main>
 
-  <!-- Modal editar regalo -->
-  <div id="modal-editar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl step">
+  <!-- Modal editar regalo (incluye foto) -->
+  <div id="modal-editar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl step my-auto">
       <div class="flex items-center gap-2.5 mb-1">
         <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 grid place-items-center text-base">✏️</span>
         <h3 class="text-xl font-extrabold text-slate-900">Editar regalo</h3>
       </div>
-      <p class="text-sm text-slate-500 mb-5">Agrega tu talla o actualiza los detalles de este deseo.</p>
+      <p class="text-sm text-slate-500 mb-4">Actualiza los detalles, tu talla o cambia la foto.</p>
       <form id="form-editar" class="space-y-4">
         <div>
           <label for="edit-titulo" class="block text-sm font-bold text-slate-700 mb-1">Regalo</label>
           <input id="edit-titulo" maxlength="120" required class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
         </div>
         <div>
+          <label for="edit-foto" class="block text-sm font-bold text-slate-700 mb-1">Foto del regalo</label>
+          <div id="edit-foto-preview-wrap" class="hidden mb-2 flex items-center justify-between gap-2 bg-slate-50 border border-slate-200/80 rounded-2xl p-2">
+            <img id="edit-foto-preview" src="" alt="Vista previa" class="w-14 h-14 rounded-xl object-cover" />
+            <button type="button" id="btn-quitar-foto-edit" class="text-xs font-bold text-red-600 hover:underline px-2 py-1">Quitar foto</button>
+          </div>
+          <input id="edit-foto" type="file" accept="image/*"
+            class="w-full bg-slate-50/70 border border-slate-200 rounded-2xl px-3 py-2 text-xs file:mr-3 file:border-0 file:bg-rose-100 file:text-rose-700 file:font-bold file:px-3 file:py-1.5 file:rounded-xl hover:file:bg-rose-200 transition" />
+          <p class="text-[11px] text-slate-400 mt-1">Selecciona una imagen nueva si deseas reemplazarla (máx. 5 MB).</p>
+        </div>
+        <div>
           <label for="edit-notas" class="block text-sm font-bold text-slate-700 mb-1">Talla y detalles</label>
-          <textarea id="edit-notas" rows="3" maxlength="500" placeholder="Ej. Talla M, talla 42, color..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition"></textarea>
+          <textarea id="edit-notas" rows="2" maxlength="500" placeholder="Ej. Talla M, talla 42, color..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition"></textarea>
         </div>
         <div>
           <label for="edit-enlace" class="block text-sm font-bold text-slate-700 mb-1">Link</label>
@@ -266,6 +281,40 @@
         <div class="flex justify-end gap-2.5 pt-2">
           <button type="button" id="btn-cerrar-editar" class="px-4 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
           <button type="submit" id="btn-guardar-editar" class="px-5 py-2.5 rounded-2xl text-sm font-bold btn-gradient text-white transition">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal añadir nuevo regalo a lista ya publicada -->
+  <div id="modal-nuevo-deseo" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl step my-auto">
+      <div class="flex items-center gap-2.5 mb-1">
+        <span class="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-700 grid place-items-center text-base">➕</span>
+        <h3 class="text-xl font-extrabold text-slate-900">Añadir regalo a tu lista</h3>
+      </div>
+      <p class="text-sm text-slate-500 mb-4">Se agregará a la lista de <strong id="nuevo-deseo-participante" class="text-slate-700"></strong>.</p>
+      <form id="form-nuevo-deseo" class="space-y-4">
+        <div>
+          <label for="nuevo-titulo" class="block text-sm font-bold text-slate-700 mb-1">¿Qué regalo te gustaría?</label>
+          <input id="nuevo-titulo" maxlength="120" required placeholder="Ej. Zapatillas deportivas" class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+        </div>
+        <div>
+          <label for="nuevo-foto" class="block text-sm font-bold text-slate-700 mb-1">Foto del regalo <span class="font-normal text-slate-400">(opcional)</span></label>
+          <input id="nuevo-foto" type="file" accept="image/*"
+            class="w-full bg-slate-50/70 border border-slate-200 rounded-2xl px-3 py-2 text-xs file:mr-3 file:border-0 file:bg-rose-100 file:text-rose-700 file:font-bold file:px-3 file:py-1.5 file:rounded-xl hover:file:bg-rose-200 transition" />
+        </div>
+        <div>
+          <label for="nuevo-notas" class="block text-sm font-bold text-slate-700 mb-1">Talla y detalles <span class="font-normal text-slate-400">(opcional)</span></label>
+          <textarea id="nuevo-notas" rows="2" maxlength="500" placeholder="Ej. Talla 41, color blanco..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition"></textarea>
+        </div>
+        <div>
+          <label for="nuevo-enlace" class="block text-sm font-bold text-slate-700 mb-1">Link <span class="font-normal text-slate-400">(opcional)</span></label>
+          <input id="nuevo-enlace" type="url" placeholder="https://..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" id="btn-cerrar-nuevo-deseo" class="px-4 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
+          <button type="submit" id="btn-guardar-nuevo-deseo" class="px-5 py-2.5 rounded-2xl text-sm font-bold btn-gradient text-white transition">Añadir regalo</button>
         </div>
       </form>
     </div>
@@ -280,12 +329,69 @@
   const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
   const $ = (id) => document.getElementById(id);
+  const DEVICE_ID_KEY = 'amigo_secreto_device_id_v1';
+  const MY_NAMES_KEY = 'amigo_secreto_my_names_v1';
+
+  function obtenerDeviceId() {
+    let id = '';
+    try {
+      id = localStorage.getItem(DEVICE_ID_KEY) || '';
+      if (!id) {
+        id = (crypto && crypto.randomUUID) ? crypto.randomUUID() : `dev-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem(DEVICE_ID_KEY, id);
+      }
+    } catch {
+      id = 'dev-session';
+    }
+    return id;
+  }
+
+  function leerMisNombres() {
+    try {
+      const raw = localStorage.getItem(MY_NAMES_KEY);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function registrarMiNombre(nombre) {
+    const limpio = String(nombre || '').trim().toLocaleLowerCase('es');
+    if (!limpio) return;
+    const actuales = new Set(leerMisNombres());
+    actuales.add(limpio);
+    try {
+      localStorage.setItem(MY_NAMES_KEY, JSON.stringify([...actuales]));
+    } catch {}
+  }
+
+  const miDeviceId = obtenerDeviceId();
   let participanteActual = '';
   let cantidadDeseos = 3;
   let deseosGuardados = 0;
   let gruposCache = new Map();
   let participanteAbierto = null;
   let regaloEnEdicion = null;
+  let quitarFotoEdicion = false;
+
+  function esMiTarjeta(nombre, regalos) {
+    const misNombres = new Set(leerMisNombres());
+    if (misNombres.has(String(nombre || '').trim().toLocaleLowerCase('es'))) return true;
+    return (regalos || []).some(r => r.notas && r.notas.includes(`[owner:${miDeviceId}]`));
+  }
+
+  function limpiarMarcadorOwner(notas) {
+    return String(notas || '').replace(/\n?\[owner:[^\]]+\]/g, '').trim();
+  }
+
+  function adjuntarMarcadorOwner(notas) {
+    const limpio = limpiarMarcadorOwner(notas);
+    return limpio ? `${limpio}\n[owner:${miDeviceId}]` : `[owner:${miDeviceId}]`;
+  }
+
+  function mostrarNotasVisibles(notas) {
+    return limpiarMarcadorOwner(notas);
+  }
 
   function notificar(mensaje) {
     const toast = $('toast');
@@ -310,18 +416,35 @@
     if (paso) $(paso).classList.remove('hidden');
   }
 
+  async function subirImagenRegalo(archivo) {
+    if (archivo.size > 5 * 1024 * 1024) throw new Error('La foto supera los 5 MB.');
+    if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
+    const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+    const nombreArchivo = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
+      cacheControl: '3600', upsert: false, contentType: archivo.type
+    });
+    if (uploadError) throw uploadError;
+    const { data: urlData } = db.storage.from('fotos-regalos').getPublicUrl(nombreArchivo);
+    return urlData.publicUrl;
+  }
+
   function abrirParticipante(nombre) {
     const regalos = gruposCache.get(nombre);
     if (!regalos) return;
     participanteAbierto = nombre;
+    const puedeModificar = esMiTarjeta(nombre, regalos);
+
     $('vista-principal').classList.add('hidden');
     $('vista-detalle').classList.remove('hidden');
     $('detalle-nombre').textContent = nombre;
     $('detalle-cantidad').textContent = `${regalos.length} ${regalos.length === 1 ? 'deseo registrado' : 'deseos registrados'}`;
+    $('controles-dueno').classList.toggle('hidden', !puedeModificar);
 
     $('detalle-regalos').innerHTML = regalos.map((r, i) => {
       const foto = urlSegura(r.foto_url || '');
       const enlace = urlSegura(r.enlace || '');
+      const notasLimpias = mostrarNotasVisibles(r.notas || '');
       return `
         <article class="gift-card border border-slate-200/80 rounded-3xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
           <div>
@@ -337,30 +460,64 @@
             }
             <div class="p-5">
               <h4 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">${escapar(r.titulo)}</h4>
-              ${r.notas ? `<p class="text-sm text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-2.5 whitespace-pre-line">${escapar(r.notas)}</p>` : ''}
+              ${notasLimpias ? `<p class="text-sm text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-2.5 whitespace-pre-line">${escapar(notasLimpias)}</p>` : ''}
               ${enlace ? `<a href="${escapar(enlace)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-rose-600 hover:text-rose-700 hover:underline mt-3.5">Ver dónde comprar ↗</a>` : ''}
             </div>
           </div>
-          <div class="p-5 pt-0">
-            <button type="button" data-id="${escapar(r.id)}" class="btn-editar w-full rounded-2xl py-2.5 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 border border-transparent hover:border-rose-200 transition">
-              ✏️ Editar regalo / talla
+          ${puedeModificar ? `
+          <div class="p-5 pt-0 flex gap-2">
+            <button type="button" data-id="${escapar(r.id)}" class="btn-editar flex-1 rounded-2xl py-2.5 px-3 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 border border-transparent hover:border-rose-200 transition">
+              ✏️ Editar
             </button>
-          </div>
+            <button type="button" data-id="${escapar(r.id)}" data-titulo="${escapar(r.titulo)}" class="btn-quitar-regalo rounded-2xl py-2.5 px-3 text-xs font-bold bg-red-50 text-red-600 hover:bg-red-600 hover:text-white border border-red-100 transition" title="Quitar regalo">
+              🗑️ Quitar
+            </button>
+          </div>` : ''}
         </article>`;
     }).join('');
 
-    const porId = new Map(regalos.map(item => [String(item.id), item]));
-    $('detalle-regalos').querySelectorAll('.btn-editar').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const reg = porId.get(String(btn.dataset.id));
-        if (!reg) return;
-        regaloEnEdicion = reg;
-        $('edit-titulo').value = reg.titulo || '';
-        $('edit-notas').value = reg.notas || '';
-        $('edit-enlace').value = reg.enlace || '';
-        $('modal-editar').classList.remove('hidden');
+    if (puedeModificar) {
+      const porId = new Map(regalos.map(item => [String(item.id), item]));
+      $('detalle-regalos').querySelectorAll('.btn-editar').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const reg = porId.get(String(btn.dataset.id));
+          if (!reg) return;
+          regaloEnEdicion = reg;
+          quitarFotoEdicion = false;
+          $('edit-titulo').value = reg.titulo || '';
+          $('edit-notas').value = limpiarNotasVisibles(reg.notas || '');
+          $('edit-enlace').value = reg.enlace || '';
+          $('edit-foto').value = '';
+          const fotoActual = urlSegura(reg.foto_url || '');
+          if (fotoActual) {
+            $('edit-foto-preview').src = fotoActual;
+            $('edit-foto-preview-wrap').classList.remove('hidden');
+          } else {
+            $('edit-foto-preview').src = '';
+            $('edit-foto-preview-wrap').classList.add('hidden');
+          }
+          $('modal-editar').classList.remove('hidden');
+        });
       });
-    });
+
+      $('detalle-regalos').querySelectorAll('.btn-quitar-regalo').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const idRegalo = btn.dataset.id;
+          const tituloRegalo = btn.dataset.titulo;
+          if (!confirm(`¿Seguro que quieres quitar "${tituloRegalo}" de la lista?`)) return;
+          btn.disabled = true;
+          try {
+            const { error } = await db.from('regalos').delete().eq('id', idRegalo);
+            if (error) throw error;
+            notificar('Regalo quitado de la lista.');
+            await cargarListas();
+          } catch (err) {
+            alert('No se pudo quitar el regalo: ' + err.message);
+            btn.disabled = false;
+          }
+        });
+      });
+    }
 
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
@@ -371,8 +528,25 @@
     $('vista-principal').classList.remove('hidden');
   });
 
+  $('btn-quitar-foto-edit').addEventListener('click', () => {
+    quitarFotoEdicion = true;
+    $('edit-foto').value = '';
+    $('edit-foto-preview').src = '';
+    $('edit-foto-preview-wrap').classList.add('hidden');
+  });
+
+  $('edit-foto').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      quitarFotoEdicion = false;
+      $('edit-foto-preview').src = URL.createObjectURL(file);
+      $('edit-foto-preview-wrap').classList.remove('hidden');
+    }
+  });
+
   $('btn-cerrar-editar').addEventListener('click', () => {
     regaloEnEdicion = null;
+    quitarFotoEdicion = false;
     $('modal-editar').classList.add('hidden');
   });
 
@@ -383,14 +557,25 @@
     btn.disabled = true;
     btn.textContent = 'Guardando...';
     try {
+      let nuevaFotoUrl = quitarFotoEdicion ? null : (regaloEnEdicion.foto_url || null);
+      const archivoNuevo = $('edit-foto').files[0];
+      if (archivoNuevo) {
+        nuevaFotoUrl = await subirImagenRegalo(archivoNuevo);
+      }
+
+      const notasGuardadas = adjuntarMarcadorOwner($('edit-notas').value.trim());
+
       const { error } = await db.from('regalos').update({
         titulo: $('edit-titulo').value.trim(),
-        notas: $('edit-notas').value.trim() || null,
-        enlace: $('edit-enlace').value.trim() || null
+        notas: notasGuardadas,
+        enlace: $('edit-enlace').value.trim() || null,
+        foto_url: nuevaFotoUrl
       }).eq('id', regaloEnEdicion.id);
       if (error) throw error;
+      registrarMiNombre(participanteAbierto);
       $('modal-editar').classList.add('hidden');
       regaloEnEdicion = null;
+      quitarFotoEdicion = false;
       notificar('Regalo actualizado.');
       await cargarListas();
     } catch (err) {
@@ -398,6 +583,54 @@
     } finally {
       btn.disabled = false;
       btn.textContent = 'Guardar';
+    }
+  });
+
+  $('btn-abrir-agregar-deseo').addEventListener('click', () => {
+    if (!participanteAbierto) return;
+    $('nuevo-deseo-participante').textContent = participanteAbierto;
+    $('form-nuevo-deseo').reset();
+    $('modal-nuevo-deseo').classList.remove('hidden');
+  });
+
+  $('btn-cerrar-nuevo-deseo').addEventListener('click', () => {
+    $('modal-nuevo-deseo').classList.add('hidden');
+  });
+
+  $('form-nuevo-deseo').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!participanteAbierto) return;
+    const btn = $('btn-guardar-nuevo-deseo');
+    btn.disabled = true;
+    btn.textContent = 'Añadiendo...';
+    try {
+      const titulo = $('nuevo-titulo').value.trim();
+      if (!titulo) throw new Error('Escribe el nombre del regalo.');
+      const archivo = $('nuevo-foto').files[0];
+      let foto_url = null;
+      if (archivo) {
+        foto_url = await subirImagenRegalo(archivo);
+      }
+      const notasConOwner = adjuntarMarcadorOwner($('nuevo-notas').value.trim());
+      const { error } = await db.from('regalos').insert([{
+        participante: participanteAbierto,
+        titulo,
+        enlace: $('nuevo-enlace').value.trim() || null,
+        notas: notasConOwner,
+        foto_url,
+        reservado: false
+      }]);
+      if (error) throw error;
+      registrarMiNombre(participanteAbierto);
+      $('modal-nuevo-deseo').classList.add('hidden');
+      $('form-nuevo-deseo').reset();
+      notificar('Regalo añadido a la lista.');
+      await cargarListas();
+    } catch (err) {
+      alert('No se pudo añadir el regalo: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Añadir regalo';
     }
   });
 
@@ -422,6 +655,7 @@
     cantidadDeseos = Number($('cantidad-deseos').value);
     if (!participanteActual || !Number.isInteger(cantidadDeseos) || cantidadDeseos < 1 || cantidadDeseos > 10) return;
 
+    registrarMiNombre(participanteActual);
     deseosGuardados = 0;
     $('nombre-actual').textContent = participanteActual;
     $('contador').textContent = `0 de ${cantidadDeseos}`;
@@ -464,28 +698,21 @@
     try {
       if (!titulo) throw new Error('Escribe el nombre del regalo.');
       if (archivo) {
-        if (archivo.size > 5 * 1024 * 1024) throw new Error('La foto supera los 5 MB.');
-        if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
-        const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const nombreArchivo = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-        const { error: uploadError } = await db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
-          cacheControl: '3600', upsert: false, contentType: archivo.type
-        });
-        if (uploadError) throw uploadError;
-        const { data: urlData } = db.storage.from('fotos-regalos').getPublicUrl(nombreArchivo);
-        foto_url = urlData.publicUrl;
+        foto_url = await subirImagenRegalo(archivo);
       }
 
+      const notasConOwner = adjuntarMarcadorOwner(notas);
       const { error: insertError } = await db.from('regalos').insert([{
         participante: participanteActual,
         titulo,
         enlace: enlace || null,
-        notas: notas || null,
+        notas: notasConOwner,
         foto_url,
         reservado: false
       }]);
       if (insertError) throw insertError;
 
+      registrarMiNombre(participanteActual);
       deseosGuardados++;
       $('form-regalo').reset();
       actualizarPasoRegalo();
@@ -577,6 +804,11 @@
 
     if (!grupos.size) {
       contenedor.innerHTML = '<div class="col-span-full glass-card rounded-3xl p-10 text-center text-slate-500">Todavía no hay listas. ¡Sé el primero en compartir tus deseos! 🎁</div>';
+      if (participanteAbierto) {
+        participanteAbierto = null;
+        $('vista-detalle').classList.add('hidden');
+        $('vista-principal').classList.remove('hidden');
+      }
       return;
     }
 
@@ -618,8 +850,14 @@
       item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
     });
 
-    if (participanteAbierto && gruposCache.has(participanteAbierto)) {
-      abrirParticipante(participanteAbierto);
+    if (participanteAbierto) {
+      if (gruposCache.has(participanteAbierto)) {
+        abrirParticipante(participanteAbierto);
+      } else {
+        participanteAbierto = null;
+        $('vista-detalle').classList.add('hidden');
+        $('vista-principal').classList.remove('hidden');
+      }
     }
   }
 

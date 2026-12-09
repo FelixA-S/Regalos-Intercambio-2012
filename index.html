@@ -32,7 +32,7 @@
       <p class="text-slate-500 mt-3 max-w-md mx-auto">Crea tu lista de deseos y ayuda a los demás a encontrar el regalo perfecto.</p>
     </header>
 
-    <!-- VISTA PRINCIPAL (Registro + Tarjetas de participantes) -->
+    <!-- VISTA PRINCIPAL -->
     <div id="vista-principal">
       <!-- Paso 1: participante y cantidad -->
       <section id="paso-inicio" class="step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
@@ -102,7 +102,7 @@
               <textarea id="notas" rows="2" maxlength="500" placeholder="Talla, color, modelo u otra indicación..."
                 class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300"></textarea>
             </div>
-            <p id="error-form" class="hidden text-sm text-red-600" role="alert"></p>
+            <p id="error-form" class="hidden text-sm text-red-600 bg-red-50 border border-red-200 rounded-xl p-3" role="alert"></p>
             <button id="btn-agregar" type="submit" class="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold rounded-xl py-3 transition">Guardar este deseo</button>
           </form>
         </div>
@@ -127,7 +127,7 @@
         </div>
       </section>
 
-      <!-- Listado de tarjetas de participantes (sin desplegar contenido) -->
+      <!-- Listado de tarjetas de participantes -->
       <section id="seccion-listas" class="mt-12">
         <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
           <div>
@@ -202,8 +202,15 @@
   let participanteActual = '';
   let cantidadDeseos = 3;
   let deseosGuardados = 0;
-  let gruposParticipantes = new Map(); // clave normalizada -> { nombre, regalos: [] }
+  let gruposParticipantes = new Map();
   let claveDetalleAbierto = null;
+
+  function conTimeout(promesa, ms = 10000, mensaje = 'La conexión tardó demasiado. Inténtalo de nuevo.') {
+    return Promise.race([
+      promesa,
+      new Promise((_, reject) => setTimeout(() => reject(new Error(mensaje)), ms))
+    ]);
+  }
 
   function normalizarNombre(texto) {
     return String(texto || '')
@@ -237,7 +244,6 @@
     if (paso) $(paso).classList.remove('hidden');
   }
 
-  // Abrir sesión/vista individual de un participante
   function abrirSesionParticipante(clave, actualizarHistorial = true) {
     const grupo = gruposParticipantes.get(clave);
     if (!grupo) return;
@@ -254,7 +260,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  // Volver a la vista principal con todas las tarjetas
   function cerrarSesionParticipante(actualizarHistorial = true) {
     claveDetalleAbierto = null;
     $('vista-detalle').classList.add('hidden');
@@ -291,7 +296,6 @@
     $('nombre-participante').focus();
   });
 
-  // Detecta si el nombre ya tiene tarjeta creada
   $('nombre-participante').addEventListener('input', (e) => {
     const clave = normalizarNombre(e.target.value);
     const aviso = $('aviso-existente');
@@ -362,23 +366,21 @@
         if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
         const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
         const nombreArchivo = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-        const { error: uploadError } = await db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
-          cacheControl: '3600', upsert: false, contentType: archivo.type
-        });
+
+        boton.textContent = 'Subiendo foto...';
+        const { error: uploadError } = await conTimeout(
+          db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
+            cacheControl: '3600', upsert: false, contentType: archivo.type
+          }),
+          15000,
+          'La subida de la foto tardó demasiado. Revisa tu conexión o prueba sin foto.'
+        );
         if (uploadError) throw uploadError;
+
         const { data: urlData } = db.storage.from('fotos-regalos').getPublicUrl(nombreArchivo);
         foto_url = urlData.publicUrl;
       }
 
-      const { error: insertError } = await db.from('regalos').insert([{
-        participante: participanteActual,
-        titulo,
-        enlace: enlace || null,
-        notas: notas || null,
-        foto_url,
-        reservado: false
-      }]);
-      if (insertError) throw insertError;
-
-      deseosGuardados++;
-      $('form-regalo').reset()
+      boton.textContent = 'Guardando deseo...';
+      const { error: insertError } = await conTimeout(
+        db.from('regalos').inse

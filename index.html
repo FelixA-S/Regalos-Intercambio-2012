@@ -154,15 +154,21 @@
 
     <!-- NUEVA SESIÓN / VISTA DEDICADA DEL PARTICIPANTE SELECCIONADO -->
     <section id="vista-detalle" class="hidden step max-w-4xl mx-auto">
-      <div class="mb-6 flex items-center justify-between gap-3">
+      <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
         <button id="btn-volver-inicio" type="button"
           class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl px-4 py-2.5 soft-shadow transition">
           <span>←</span> Volver a todos los participantes
         </button>
-        <button id="btn-agregar-mas-aqui" type="button"
-          class="text-sm font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl px-4 py-2.5 transition">
-          + Agregar más deseos
-        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-agregar-mas-aqui" type="button"
+            class="text-sm font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl px-4 py-2.5 transition">
+            + Agregar más deseos
+          </button>
+          <button id="btn-eliminar-tarjeta" type="button"
+            class="text-sm font-bold text-red-600 hover:text-white bg-red-50 hover:bg-red-600 border border-red-200 rounded-xl px-4 py-2.5 transition">
+            🗑 Eliminar tarjeta
+          </button>
+        </div>
       </div>
 
       <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
@@ -296,6 +302,42 @@
     $('nombre-participante').focus();
   });
 
+  // Eliminar tarjeta completa (todos los deseos de este participante)
+  $('btn-eliminar-tarjeta').addEventListener('click', async () => {
+    if (!claveDetalleAbierto || !gruposParticipantes.has(claveDetalleAbierto)) return;
+    const grupo = gruposParticipantes.get(claveDetalleAbierto);
+    const confirmar = window.confirm(
+      `¿Seguro que deseas eliminar la tarjeta de "${grupo.nombre}" y todos sus ${grupo.regalos.length} ${grupo.regalos.length === 1 ? 'deseo' : 'deseos'}? Esta acción no se puede deshacer.`
+    );
+    if (!confirmar) return;
+
+    const boton = $('btn-eliminar-tarjeta');
+    boton.disabled = true;
+    boton.textContent = 'Eliminando...';
+
+    try {
+      const ids = grupo.regalos.map(r => r.id).filter(Boolean);
+      const { error } = await conTimeout(
+        ids.length > 0
+          ? db.from('regalos').delete().in('id', ids)
+          : db.from('regalos').eq('participante', grupo.nombre).delete(),
+        10000,
+        'La eliminación tardó demasiado. Inténtalo de nuevo.'
+      );
+      if (error) throw error;
+
+      notificar(`Tarjeta de ${grupo.nombre} eliminada.`);
+      cerrarSesionParticipante(true);
+      await cargarListas();
+    } catch (err) {
+      console.error(err);
+      alert('No se pudo eliminar la tarjeta: ' + (err.message || 'Error desconocido'));
+    } finally {
+      boton.disabled = false;
+      boton.textContent = '🗑 Eliminar tarjeta';
+    }
+  });
+
   $('nombre-participante').addEventListener('input', (e) => {
     const clave = normalizarNombre(e.target.value);
     const aviso = $('aviso-existente');
@@ -339,48 +381,4 @@
   function actualizarPasoRegalo() {
     $('contador').textContent = `${deseosGuardados} de ${cantidadDeseos}`;
     $('progreso').style.width = `${(deseosGuardados / cantidadDeseos) * 100}%`;
-    $('numero-regalo').textContent = `Regalo ${deseosGuardados + 1}`;
-    if (deseosGuardados >= cantidadDeseos) {
-      $('form-regalo-wrap').classList.add('hidden');
-      $('fin-regalos').classList.remove('hidden');
-    }
-  }
-
-  $('form-regalo').addEventListener('submit', async (e) => {
-    e.preventDefault();
-    limpiarError();
-    const boton = $('btn-agregar');
-    boton.disabled = true;
-    boton.textContent = 'Guardando...';
-
-    const titulo = $('titulo').value.trim();
-    const enlace = $('enlace').value.trim();
-    const notas = $('notas').value.trim();
-    const archivo = $('foto').files[0];
-    let foto_url = null;
-
-    try {
-      if (!titulo) throw new Error('Escribe el nombre del regalo.');
-      if (archivo) {
-        if (archivo.size > 5 * 1024 * 1024) throw new Error('La foto supera los 5 MB.');
-        if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
-        const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-        const nombreArchivo = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
-        boton.textContent = 'Subiendo foto...';
-        const { error: uploadError } = await conTimeout(
-          db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
-            cacheControl: '3600', upsert: false, contentType: archivo.type
-          }),
-          15000,
-          'La subida de la foto tardó demasiado. Revisa tu conexión o prueba sin foto.'
-        );
-        if (uploadError) throw uploadError;
-
-        const { data: urlData } = db.storage.from('fotos-regalos').getPublicUrl(nombreArchivo);
-        foto_url = urlData.publicUrl;
-      }
-
-      boton.textContent = 'Guardando deseo...';
-      const { error: insertError } = await conTimeout(
-        db.from('regalos').inse
+    $('numero-regalo').textContent = `Regalo ${deseosGuard

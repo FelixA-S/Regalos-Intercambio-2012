@@ -1,887 +1,629 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Amigo Secreto "Los de Siempre" 2012</title>
-<style>
-:root {
---bg: #faf9f7;
---card: #ffffff;
---text: #0f172a;
---muted: #64748b;
---rose: #e11d48;
---rose-dark: #be123c;
---rose-soft: #ffe4e6;
---emerald: #059669;
---emerald-dark: #047857;
---amber-bg: #fef3c7;
---amber-text: #92400e;
---border: #e2e8f0;
---shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
-}
-* { box-sizing: border-box; }
-body {
-margin: 0;
-background: var(--bg);
-color: var(--text);
-font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-line-height: 1.45;
-}
-.hidden { display: none !important; }
-.container { max-width: 960px; margin: 0 auto; padding: 28px 16px 64px; }
-.header { text-align: center; margin-bottom: 36px; }
-.badge-emoji {
-width: 56px; height: 56px; border-radius: 18px; background: #fff;
-display: inline-flex; align-items: center; justify-content: center;
-font-size: 28px; box-shadow: var(--shadow); margin-bottom: 12px;
-}
-.kicker {
-font-size: 11px; font-weight: 800; letter-spacing: .2em;
-text-transform: uppercase; color: var(--rose); margin: 0 0 6px;
-}
-h1 { font-size: clamp(28px, 6vw, 46px); margin: 0; font-weight: 900; letter-spacing: -0.02em; }
-h1 span.rose { color: var(--rose); }
-h1 span.muted { color: #94a3b8; }
-.subtitle { color: var(--muted); max-width: 440px; margin: 10px auto 0; font-size: 15px; }
-
-.card {
-background: var(--card); border: 1px solid var(--border);
-border-radius: 24px; padding: 24px; box-shadow: var(--shadow);
-}
-.narrow { max-width: 560px; margin: 0 auto; }
-.medium { max-width: 680px; margin: 0 auto; }
-
-label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 6px; }
-input[type="text"], input[type="url"], input[type="search"], select, textarea {
-width: 100%; border: 1px solid #cbd5e1; border-radius: 14px;
-padding: 12px 14px; font-size: 15px; background: #fff; color: var(--text);
-outline: none; font-family: inherit;
-}
-input:focus, select:focus, textarea:focus { border-color: var(--rose); box-shadow: 0 0 0 3px rgba(225, 29, 72, 0.14); }
-.field { margin-bottom: 16px; }
-.help { font-size: 12px; color: var(--muted); margin-top: 5px; }
-
-.btn {
-display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-border: none; border-radius: 14px; padding: 12px 18px; font-size: 15px;
-font-weight: 700; cursor: pointer; text-decoration: none; font-family: inherit;
-transition: transform .12s ease, opacity .15s ease, background .15s ease;
-}
-.btn:active { transform: scale(0.99); }
-.btn:disabled { opacity: 0.6; cursor: not-allowed; }
-.btn-primary { background: var(--rose); color: #fff; width: 100%; }
-.btn-primary:hover:not(:disabled) { background: var(--rose-dark); }
-.btn-emerald { background: var(--emerald); color: #fff; }
-.btn-emerald:hover:not(:disabled) { background: var(--emerald-dark); }
-.btn-light { background: #fff; color: var(--text); border: 1px solid #cbd5e1; }
-.btn-light:hover:not(:disabled) { background: #f8fafc; }
-.btn-rose-soft { background: var(--rose-soft); color: var(--rose-dark); }
-.btn-danger-soft { background: #fee2e2; color: #b91c1c; border: 1px solid #fecaca; }
-.btn-danger-soft:hover:not(:disabled) { background: #dc2626; color: #fff; }
-.btn-sm { padding: 9px 14px; font-size: 13px; border-radius: 12px; }
-
-.progress-bar { height: 8px; background: #f1f5f9; border-radius: 999px; overflow: hidden; margin-bottom: 20px; }
-.progress-fill { height: 100%; background: var(--rose); width: 0%; transition: width .25s ease; }
-
-.alert-err {
-background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca;
-border-radius: 12px; padding: 12px; font-size: 13px; margin-bottom: 14px;
-}
-.alert-warn {
-background: var(--amber-bg); color: var(--amber-text); border: 1px solid #fde68a;
-border-radius: 12px; padding: 10px 12px; font-size: 12px; margin-top: 8px;
-}
-
-.section-lists { margin-top: 44px; }
-.lists-head {
-display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-gap: 12px; margin-bottom: 18px;
-}
-.people-grid {
-display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px;
-}
-.person-card {
-background: #fff; border: 1px solid var(--border); border-radius: 22px;
-padding: 18px; box-shadow: var(--shadow); display: flex; align-items: center;
-justify-content: space-between; gap: 12px; cursor: pointer; text-align: left;
-width: 100%; font-family: inherit;
-}
-.person-card:hover { border-color: #fda4af; }
-.avatar {
-width: 46px; height: 46px; border-radius: 15px; background: var(--rose-soft);
-color: var(--rose-dark); font-weight: 900; font-size: 19px;
-display: grid; place-items: center; flex-shrink: 0;
-}
-.person-name { font-weight: 800; font-size: 17px; color: var(--text); margin: 0; }
-.person-meta { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
-.go-pill {
-background: var(--rose-soft); color: var(--rose-dark); font-size: 12px;
-font-weight: 800; padding: 8px 12px; border-radius: 11px; flex-shrink: 0;
-}
-
-.gifts-grid {
-display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; margin-top: 20px;
-}
-.gift-card {
-border: 1px solid var(--border); border-radius: 20px; overflow: hidden;
-background: #fff; display: flex; flex-direction: column; justify-content: space-between;
-}
-.gift-img { width: 100%; height: 180px; object-fit: cover; display: block; background: #fff1f2; }
-.gift-placeholder {
-height: 120px; background: #fff1f2; color: var(--rose);
-display: flex; flex-direction: column; align-items: center; justify-content: center;
-font-weight: 800; font-size: 12px;
-}
-.gift-body { padding: 14px; }
-.gift-title { margin: 0; font-size: 16px; font-weight: 800; }
-.gift-notes { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
-.gift-link { display: inline-block; margin-top: 10px; font-size: 13px; font-weight: 700; color: #2563eb; text-decoration: none; }
-.gift-actions { padding: 0 14px 14px; }
-.pill-chosen {
-background: var(--amber-bg); color: var(--amber-text); font-size: 11px;
-font-weight: 800; padding: 3px 9px; border-radius: 999px;
-}
-.line-through { text-decoration: line-through; color: var(--muted); }
-
-.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
-.toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; }
-.detail-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
-.detail-person { display: flex; align-items: center; gap: 14px; }
-
-footer { text-align: center; margin-top: 48px; color: var(--muted); font-size: 12px; }
-#toast {
-position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-background: #0f172a; color: #fff; padding: 12px 18px; border-radius: 14px;
-font-size: 13px; font-weight: 600; z-index: 999; box-shadow: 0 10px 25px rgba(0,0,0,.2);
-}
-
-/* Modal de compartir garantizado en cualquier celular */
-.modal-backdrop {
-position: fixed; inset: 0; background: rgba(15, 23, 42, 0.55);
-display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 1000;
-}
-.modal-box {
-background: #fff; border-radius: 22px; padding: 22px; max-width: 420px;
-width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,.25);
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amigo Secreto "Los de Siempre" 2012</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root { color-scheme: light; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background-color: #fffbf9;
+      background-image:
+        radial-gradient(at 0% 0%, rgba(254, 205, 211, 0.45) 0px, transparent 50%),
+        radial-gradient(at 100% 10%, rgba(253, 230, 138, 0.35) 0px, transparent 50%),
+        radial-gradient(at 50% 100%, rgba(254, 226, 226, 0.4) 0px, transparent 55%);
+      background-attachment: fixed;
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 20px 45px -15px rgba(225, 29, 72, 0.10), 0 8px 20px -8px rgba(15, 23, 42, 0.05);
+    }
+    .step { animation: appear .32s cubic-bezier(.16, 1, .3, 1); }
+    .gift-card {
+      transition: transform .22s cubic-bezier(.16, 1, .3, 1), box-shadow .22s ease, border-color .22s ease;
+    }
+    .gift-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px -10px rgba(225, 29, 72, 0.16), 0 8px 18px -6px rgba(15, 23, 42, 0.06);
+      border-color: #fda4af;
+    }
+    .btn-gradient {
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 50%, #be123c 100%);
+      box-shadow: 0 10px 22px -6px rgba(225, 29, 72, 0.45);
+    }
+    .btn-gradient:hover {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 50%, #e11d48 100%);
+      box-shadow: 0 14px 26px -6px rgba(225, 29, 72, 0.55);
+    }
+    .hero-badge {
+      background: linear-gradient(135deg, #fff1f2 0%, #ffe4e6 100%);
+      box-shadow: 0 12px 28px -6px rgba(244, 63, 94, 0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+    }
+    @keyframes appear {
+      from { opacity: 0; transform: translateY(10px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+  </style>
 </head>
-<body>
-<div class="container">
-<header class="header">
-<div class="badge-emoji">🎁</div>
-<p class="kicker">Una sorpresa empieza aquí</p>
-<h1>Amigo Secreto <span class="rose">"Los de Siempre"</span> <span class="muted">2012</span></h1>
-<p class="subtitle">Crea tu lista de deseos y ayuda a los demás a encontrar el regalo perfecto.</p>
-</header>
+<body class="min-h-screen text-slate-800 antialiased selection:bg-rose-200 selection:text-rose-900">
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-14">
+    <header class="text-center mb-10 sm:mb-12">
+      <div class="hero-badge inline-flex items-center justify-center w-16 h-16 sm:w-20 sm:h-20 rounded-3xl border border-rose-200/70 text-3xl sm:text-4xl mb-4">🎁</div>
+      <div class="block">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-rose-100/80 border border-rose-200/80 text-[11px] font-extrabold uppercase tracking-[.2em] text-rose-600 mb-3">
+          ✨ Intercambio Navideño ✨
+        </span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-slate-900 leading-[1.1]">
+        Amigo Secreto <span class="bg-gradient-to-r from-rose-600 via-pink-600 to-amber-500 bg-clip-text text-transparent">"Los de Siempre"</span> <span class="text-slate-400 font-bold">2012</span>
+      </h1>
+      <p class="text-slate-600 text-sm sm:text-base mt-3.5 max-w-lg mx-auto leading-relaxed">
+        Crea tu lista de deseos y ayuda a los demás a encontrar el regalo perfecto para esta fecha especial.
+      </p>
+    </header>
 
-<!-- VISTA PRINCIPAL -->
-<div id="vista-principal">
-<!-- Paso 1 -->
-<section id="paso-inicio" class="card narrow">
-<p class="kicker">Paso 1 · Tu lista</p>
-<h2 style="margin:0 0 6px; font-size:22px;">Crea o amplía tu lista de deseos</h2>
-<p class="subtitle" style="margin:0 0 20px; text-align:left; font-size:14px;">Escribe tu nombre y cuántos regalos quieres agregar.</p>
-<form id="form-inicio">
-<div class="field">
-<label for="nombre-participante">¿Cómo te llamas?</label>
-<input id="nombre-participante" type="text" maxlength="60" required placeholder="Tu nombre" />
-<div id="aviso-existente" class="alert-warn hidden"></div>
-</div>
-<div class="field">
-<label for="cantidad-deseos">¿Cuántos deseos vas a agregar ahora?</label>
-<select id="cantidad-deseos" required>
-<option value="1">1 regalo</option><option value="2">2 regalos</option>
-<option value="3" selected>3 regalos</option><option value="4">4 regalos</option>
-<option value="5">5 regalos</option><option value="6">6 regalos</option>
-<option value="7">7 regalos</option><option value="8">8 regalos</option>
-<option value="9">9 regalos</option><option value="10">10 regalos</option>
-</select>
-</div>
-<button type="submit" class="btn btn-primary">Continuar →</button>
-</form>
-</section>
+    <div id="vista-principal">
+      <!-- Paso 1: participante y cantidad -->
+      <section id="paso-inicio" class="step max-w-xl mx-auto glass-card border border-white rounded-3xl p-6 sm:p-9">
+        <div class="flex items-center gap-2.5 mb-3">
+          <span class="w-8 h-8 rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white grid place-items-center text-xs font-extrabold shadow-sm">1</span>
+          <p class="text-xs font-extrabold uppercase tracking-widest text-rose-600">Tu lista de deseos</p>
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-2">Crea tu lista de deseos</h2>
+        <p class="text-slate-500 text-sm sm:text-base mb-6">Escribe tu nombre y dinos cuántos regalos o deseos quieres agregar.</p>
+        <form id="form-inicio" class="space-y-5">
+          <div>
+            <label for="nombre-participante" class="block text-sm font-bold text-slate-700 mb-1.5">¿Cómo te llamas?</label>
+            <input id="nombre-participante" maxlength="60" required placeholder="Ej. Miguel"
+              class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-3.5 text-base outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+          </div>
+          <div>
+            <label for="cantidad-deseos" class="block text-sm font-bold text-slate-700 mb-1.5">¿Cuántos deseos tendrá tu lista?</label>
+            <select id="cantidad-deseos" required
+              class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-3.5 text-base outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition">
+              <option value="1">1 regalo</option><option value="2">2 regalos</option>
+              <option value="3" selected>3 regalos</option><option value="4">4 regalos</option>
+              <option value="5">5 regalos</option><option value="6">6 regalos</option>
+              <option value="7">7 regalos</option><option value="8">8 regalos</option>
+              <option value="9">9 regalos</option><option value="10">10 regalos</option>
+            </select>
+          </div>
+          <button class="w-full btn-gradient text-white font-bold rounded-2xl py-3.5 text-base transition active:scale-[.99]">
+            Continuar <span aria-hidden="true">→</span>
+          </button>
+        </form>
+      </section>
 
-<!-- Paso 2 -->
-<section id="paso-regalos" class="card medium hidden">
-<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:14px;">
-<div>
-<p class="kicker" style="margin-bottom:4px;">Paso 2 de 2</p>
-<h2 style="margin:0; font-size:22px;">Tu lista de deseos</h2>
-<p style="margin:4px 0 0; font-size:14px; color:var(--muted);">Participante: <strong id="nombre-actual" style="color:var(--text);"></strong></p>
-</div>
-<span id="contador" style="background:var(--rose-soft); color:var(--rose-dark); padding:6px 12px; border-radius:999px; font-size:13px; font-weight:800;">0 de 3</span>
-</div>
+      <!-- Paso 2: registrar deseos uno por uno -->
+      <section id="paso-regalos" class="step hidden max-w-2xl mx-auto glass-card border border-white rounded-3xl p-6 sm:p-9">
+        <div class="flex flex-wrap items-start justify-between gap-3 mb-5">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg mb-2">Paso 2 de 2</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Tu lista de deseos</h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-1">Participante: <strong id="nombre-actual" class="text-rose-600 font-bold"></strong></p>
+          </div>
+          <span id="contador" class="shrink-0 bg-gradient-to-r from-rose-50 to-pink-50 border border-rose-200/70 text-rose-700 rounded-2xl px-4 py-2 text-sm font-extrabold">0 de 3</span>
+        </div>
 
-<div class="progress-bar"><div id="progreso" class="progress-fill"></div></div>
+        <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden mb-7 p-0.5">
+          <div id="progreso" class="h-full bg-gradient-to-r from-rose-500 via-pink-500 to-amber-400 rounded-full transition-all duration-300" style="width:0%"></div>
+        </div>
 
-<div id="form-regalo-wrap">
-<h3 id="numero-regalo" style="margin:0 0 14px; font-size:18px;">Regalo 1</h3>
-<form id="form-regalo">
-<div class="field">
-<label for="titulo">¿Qué regalo te gustaría?</label>
-<input id="titulo" type="text" maxlength="120" required placeholder="Ej. Audífonos inalámbricos" />
-</div>
-<div class="field">
-<label for="foto">Foto del regalo <span style="font-weight:400; color:var(--muted);">(opcional)</span></label>
-<input id="foto" type="file" accept="image/*" />
-<div class="help">JPG, PNG o WEBP (máximo 5 MB).</div>
-</div>
-<div class="field">
-<label for="enlace">Link para comprar o ver el producto <span style="font-weight:400; color:var(--muted);">(opcional)</span></label>
-<input id="enlace" type="url" placeholder="https://..." />
-</div>
-<div class="field">
-<label for="notas">Detalles adicionales <span style="font-weight:400; color:var(--muted);">(opcional)</span></label>
-<textarea id="notas" rows="2" maxlength="500" placeholder="Talla, color, modelo u otra indicación..."></textarea>
-</div>
-<div id="error-form" class="alert-err hidden"></div>
-<button id="btn-agregar" type="submit" class="btn btn-primary">Guardar este deseo</button>
-</form>
-</div>
+        <div id="form-regalo-wrap">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+            <h3 id="numero-regalo" class="font-extrabold text-lg sm:text-xl text-slate-900">Regalo 1</h3>
+          </div>
+          <form id="form-regalo" class="space-y-4">
+            <div>
+              <label for="titulo" class="block text-sm font-bold text-slate-700 mb-1.5">¿Qué regalo te gustaría?</label>
+              <input id="titulo" maxlength="120" required placeholder="Ej. Audífonos inalámbricos"
+                class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-3 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+            </div>
+            <div>
+              <label for="foto" class="block text-sm font-bold text-slate-700 mb-1.5">Foto del regalo <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="foto" type="file" accept="image/*"
+                class="w-full bg-slate-50/70 border border-slate-200 rounded-2xl px-3 py-2.5 text-sm file:mr-3 file:border-0 file:bg-rose-100 file:text-rose-700 file:font-bold file:px-3.5 file:py-2 file:rounded-xl hover:file:bg-rose-200 transition" />
+              <p class="text-xs text-slate-400 mt-1.5">Puedes subir una imagen JPG, PNG o WEBP (máximo 5 MB).</p>
+            </div>
+            <div>
+              <label for="enlace" class="block text-sm font-bold text-slate-700 mb-1.5">Link para comprar o ver el producto <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="enlace" type="url" placeholder="https://..."
+                class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-3 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+            </div>
+            <div>
+              <label for="notas" class="block text-sm font-bold text-slate-700 mb-1.5">Detalles adicionales <span class="font-normal text-slate-400">(opcional)</span></label>
+              <textarea id="notas" rows="2" maxlength="500" placeholder="Talla, color, modelo u otra indicación..."
+                class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-3 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition"></textarea>
+            </div>
+            <p id="error-form" class="hidden text-sm font-medium text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5" role="alert"></p>
+            <button id="btn-agregar" type="submit" class="w-full btn-gradient disabled:opacity-60 text-white font-bold rounded-2xl py-3.5 text-base transition active:scale-[.99]">
+              Guardar este deseo
+            </button>
+          </form>
+        </div>
 
-<div id="fin-regalos" class="hidden" style="text-align:center; padding:20px 0;">
-<div style="font-size:46px; margin-bottom:8px;">🥳</div>
-<h3 style="margin:0; font-size:22px;">¡Tus deseos están listos!</h3>
-<p style="color:var(--muted); margin:8px 0 20px;">Ya registraste todos tus regalos en tu tarjeta.</p>
-<button id="btn-listo" type="button" class="btn btn-emerald" style="width:100%;">¡Listo, publicar mi tarjeta!</button>
-</div>
+        <div id="fin-regalos" class="hidden text-center py-8">
+          <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-amber-50 border border-amber-200 text-5xl mb-4">🥳</div>
+          <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900">¡Tu lista está completa!</h3>
+          <p class="text-slate-500 mt-2 max-w-md mx-auto">Ya registraste todos tus deseos. Pulsa listo para compartirla con el grupo.</p>
+          <button id="btn-listo" class="mt-6 w-full bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold rounded-2xl py-3.5 shadow-lg shadow-emerald-500/25 transition">
+            ¡Listo, publicar mi lista!
+          </button>
+        </div>
+        <button id="btn-cancelar" type="button" class="mt-5 inline-flex items-center gap-1 text-sm font-medium text-slate-400 hover:text-slate-700 transition">
+          ← Cancelar y volver
+        </button>
+      </section>
 
-<button id="btn-cancelar" type="button" style="background:none; border:none; color:var(--muted); font-size:13px; margin-top:14px; cursor:pointer; padding:4px 0;">Cancelar y volver</button>
-</section>
+      <!-- Confirmación -->
+      <section id="confirmacion" class="hidden step max-w-xl mx-auto glass-card border border-white rounded-3xl p-8 sm:p-10 text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-3xl bg-rose-50 border border-rose-200 text-5xl mb-4">💝</div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">¡Lista publicada!</h2>
+        <p class="text-slate-500 mt-2">Tu lista ya aparece abajo para que los demás participantes puedan consultarla.</p>
+        <button id="btn-ver-listas" class="mt-6 btn-gradient text-white font-bold rounded-2xl px-7 py-3.5 transition">
+          Ver listas de deseos
+        </button>
+      </section>
 
-<!-- Confirmación -->
-<section id="confirmacion" class="card narrow hidden" style="text-align:center;">
-<div style="font-size:46px; margin-bottom:8px;">💝</div>
-<h2 style="margin:0; font-size:22px;">¡Tarjeta publicada!</h2>
-<p style="color:var(--muted); margin:8px 0 20px;">Tu tarjeta ya aparece abajo. Haz clic en ella para ver tus deseos.</p>
-<div style="display:flex; flex-wrap:wrap; gap:10px; justify-content:center;">
-<button id="btn-ver-mi-tarjeta" type="button" class="btn btn-emerald">Abrir mi tarjeta</button>
-<button id="btn-ver-listas" type="button" class="btn btn-light">Ver todos</button>
-</div>
-</section>
+      <!-- Listas públicas: una tarjeta por participante -->
+      <section id="seccion-listas" class="mt-14">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-rose-600 mb-1">🎄 Todos participan</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">Listas de deseos</h2>
+            <p class="text-slate-500 text-sm sm:text-base mt-1">Toca una tarjeta para entrar a ver qué regalos le gustaría recibir.</p>
+          </div>
+          <div class="flex items-center gap-2.5 self-start sm:self-auto w-full sm:w-auto">
+            <button id="btn-compartir" class="flex-1 sm:flex-initial text-sm font-bold btn-gradient text-white rounded-2xl px-5 py-3 transition">
+              Compartir página ↗
+            </button>
+            <button id="btn-actualizar" class="text-sm font-bold bg-white/90 border border-slate-200 text-slate-700 hover:bg-white hover:border-rose-300 rounded-2xl px-4 py-3 shadow-sm transition" aria-label="Actualizar listas" title="Actualizar listas">
+              ↻
+            </button>
+          </div>
+        </div>
 
-<!-- Tarjetas de participantes -->
-<section id="seccion-listas" class="section-lists">
-<div class="lists-head">
-<div>
-<p class="kicker" style="margin-bottom:4px;">Todos participan</p>
-<h2 style="margin:0; font-size:24px; font-weight:900;">Participantes con deseos</h2>
-<p style="margin:4px 0 0; font-size:14px; color:var(--muted);">Toca una tarjeta para entrar a ver su lista de regalos.</p>
-</div>
-<div style="display:flex; gap:8px;">
-<button id="btn-compartir" type="button" class="btn btn-emerald btn-sm">Compartir página ↗</button>
-<button id="btn-actualizar" type="button" class="btn btn-light btn-sm" title="Actualizar listas">↻ Actualizar</button>
-</div>
-</div>
+        <div class="relative mb-5">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">🔍</span>
+          <input id="buscar-participante" type="search" placeholder="Buscar a alguien por su nombre..."
+            class="w-full bg-white/95 border border-slate-200/90 rounded-2xl pl-11 pr-4 py-3.5 text-sm sm:text-base shadow-sm outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+        </div>
 
-<div class="field">
-<input id="buscar-participante" type="search" placeholder="Buscar a alguien por su nombre..." />
-</div>
+        <div id="lista-participantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="col-span-full glass-card rounded-3xl p-8 text-center text-slate-400 font-medium">Cargando listas...</div>
+        </div>
+      </section>
+    </div>
 
-<div id="lista-participantes" class="people-grid">
-<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Cargando participantes...</div>
-</div>
-</section>
-</div>
+    <!-- Vista dedicada de un participante -->
+    <section id="vista-detalle" class="hidden step max-w-4xl mx-auto">
+      <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <button id="btn-volver" type="button" class="text-sm font-bold bg-white/95 border border-slate-200 text-slate-700 hover:bg-white hover:border-slate-300 rounded-2xl px-4 py-2.5 shadow-sm transition">
+          ← Volver a las listas
+        </button>
+        <button id="btn-eliminar-tarjeta" type="button" class="text-sm font-bold bg-red-50 border border-red-200 text-red-600 hover:bg-red-600 hover:text-white rounded-2xl px-4 py-2.5 transition">
+          🗑️ Eliminar tarjeta
+        </button>
+      </div>
 
-<!-- VISTA DEDICADA DEL PARTICIPANTE -->
-<section id="vista-detalle" class="hidden">
-<div class="toolbar">
-<button id="btn-volver-inicio" type="button" class="btn btn-light btn-sm">← Volver a participantes</button>
-<div class="toolbar-right">
-<button id="btn-agregar-mas-aqui" type="button" class="btn btn-rose-soft btn-sm">+ Agregar más deseos</button>
-<button id="btn-eliminar-tarjeta" type="button" class="btn btn-danger-soft btn-sm">🗑 Eliminar tarjeta</button>
-</div>
-</div>
+      <div class="glass-card border border-white rounded-3xl p-5 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-5 mb-6">
+          <div>
+            <span class="inline-block text-xs font-extrabold uppercase tracking-widest text-rose-600 bg-rose-50 px-2.5 py-1 rounded-lg">Lista de deseos de</span>
+            <h2 id="detalle-nombre" class="text-2xl sm:text-4xl font-extrabold text-slate-900 mt-2"></h2>
+            <p id="detalle-cantidad" class="text-sm font-medium text-slate-500 mt-1"></p>
+          </div>
+          <div class="self-start sm:self-center inline-flex items-center gap-1.5 text-xs font-bold text-amber-800 bg-amber-50 border border-amber-200/80 px-3.5 py-2 rounded-2xl">
+            🎁 Ideas para regalar
+          </div>
+        </div>
 
-<div class="card">
-<div class="detail-top">
-<div class="detail-person">
-<div id="detalle-avatar" class="avatar" style="width:54px; height:54px; font-size:22px;">?</div>
-<div>
-<p class="kicker" style="margin-bottom:2px;">Lista de deseos de</p>
-<h2 id="detalle-nombre" style="margin:0; font-size:26px; font-weight:900;">Participante</h2>
-<p id="detalle-resumen" style="margin:3px 0 0; font-size:13px; color:var(--muted);">0 deseos</p>
-</div>
-</div>
-<span style="background:#ecfdf5; color:#047857; border:1px solid #a7f3d0; padding:6px 12px; border-radius:999px; font-size:12px; font-weight:700;">
-Marca un regalo si lo vas a regalar
-</span>
-</div>
+        <div id="detalle-regalos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      </div>
+    </section>
 
-<div id="detalle-regalos" class="gifts-grid"></div>
-</div>
-</section>
+    <footer class="text-center mt-16 pb-6 space-y-1.5">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/80 border border-slate-200/70 text-xs text-slate-500 shadow-sm">
+        <span>Hecho para compartir buenos deseos <span class="text-rose-500">♥</span></span>
+      </div>
+      <p class="text-xs text-slate-500 pt-1">Créditos: <span class="font-bold text-slate-800">Miguel Aguilar (Charapo)</span></p>
+    </footer>
+  </main>
 
-<footer>
-<p style="margin:0 0 4px;">Hecho para compartir buenos deseos. <span style="color:var(--rose);">♥</span></p>
-<p style="margin:0;">Créditos: <strong style="color:var(--text);">Miguel Aguilar (Charapo)</strong></p>
-</footer>
-</div>
+  <!-- Modal editar regalo -->
+  <div id="modal-editar" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+    <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-7 max-w-md w-full shadow-2xl step">
+      <div class="flex items-center gap-2.5 mb-1">
+        <span class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 grid place-items-center text-base">✏️</span>
+        <h3 class="text-xl font-extrabold text-slate-900">Editar regalo</h3>
+      </div>
+      <p class="text-sm text-slate-500 mb-5">Agrega tu talla o actualiza los detalles de este deseo.</p>
+      <form id="form-editar" class="space-y-4">
+        <div>
+          <label for="edit-titulo" class="block text-sm font-bold text-slate-700 mb-1">Regalo</label>
+          <input id="edit-titulo" maxlength="120" required class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+        </div>
+        <div>
+          <label for="edit-notas" class="block text-sm font-bold text-slate-700 mb-1">Talla y detalles</label>
+          <textarea id="edit-notas" rows="3" maxlength="500" placeholder="Ej. Talla M, talla 42, color..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition"></textarea>
+        </div>
+        <div>
+          <label for="edit-enlace" class="block text-sm font-bold text-slate-700 mb-1">Link</label>
+          <input id="edit-enlace" type="url" placeholder="https://..." class="w-full bg-slate-50/70 focus:bg-white border border-slate-200 rounded-2xl px-4 py-2.5 outline-none focus:ring-4 focus:ring-rose-500/15 focus:border-rose-400 transition" />
+        </div>
+        <div class="flex justify-end gap-2.5 pt-2">
+          <button type="button" id="btn-cerrar-editar" class="px-4 py-2.5 rounded-2xl text-sm font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">Cancelar</button>
+          <button type="submit" id="btn-guardar-editar" class="px-5 py-2.5 rounded-2xl text-sm font-bold btn-gradient text-white transition">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
-<!-- Modal Compartir -->
-<div id="modal-compartir" class="modal-backdrop hidden" role="dialog" aria-modal="true">
-<div class="modal-box">
-<h3 style="margin:0 0 8px; font-size:18px;">Compartir página</h3>
-<p style="margin:0 0 12px; font-size:13px; color:var(--muted);">Copia o comparte este enlace con tus amigos:</p>
-<input id="input-enlace-compartir" type="text" readonly style="margin-bottom:14px; font-size:13px; background:#f8fafc;" />
-<div style="display:flex; gap:8px; justify-content:flex-end;">
-<button id="btn-copiar-modal" type="button" class="btn btn-emerald btn-sm">Copiar enlace</button>
-<button id="btn-cerrar-modal" type="button" class="btn btn-light btn-sm">Cerrar</button>
-</div>
-</div>
-</div>
-
-<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden z-50 bg-slate-900/95 backdrop-blur text-white text-sm font-semibold px-5 py-3 rounded-2xl shadow-xl border border-slate-700/60" role="status" aria-live="polite"></div>
 
 <script>
-const SUPABASE_URL = 'https://oxpwytatrkzdzmjvbehy.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94cHd5dGF0cmt6ZHptanZiZWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODQxNTMsImV4cCI6MjExMjM2MDE1M30.aM4hz2KbtRCkHYNHzgqnvTiYoqjMtD6qytAbyZhjn3g';
-
-const REST_BASE = ${SUPABASE_URL}/rest/v1/regalos; const STORAGE_BASE = ``${SUPABASE_URL}/storage/v1;
-const LOCAL_BACKUP_KEY = 'amigo_secreto_2012_backup_v1';
-
-const $` = (id) => document.getElementById(id);
-let participanteActual = '';
-let cantidadDeseos = 3;
-let deseosGuardados = 0;
-let gruposParticipantes = new Map();
-let claveDetalleAbierto = null;
-
-function headersSupabase(extra = {}) {
-return {
-'apikey': SUPABASE_ANON_KEY,
-'Authorization': Bearer${SUPABASE_ANON_KEY}`,
-...extra
-};
-}
-
-function leerRespaldoLocal() {
-try {
-const raw = localStorage.getItem(LOCAL_BACKUP_KEY);
-return raw ? JSON.parse(raw) : [];
-} catch {
-return [];
-}
-}
-
-function guardarRespaldoLocal(items) {
-try {
-localStorage.setItem(LOCAL_BACKUP_KEY, JSON.stringify(items));
-} catch {}
-}
-
-async function fetchSeguro(url, opciones = {}, ms = 9000) {
-const controller = new AbortController();
-const timer = setTimeout(() => controller.abort(), ms);
-try {
-const resp = await fetch(url, { ...opciones, signal: controller.signal });
-clearTimeout(timer);
-return resp;
-} catch (err) {
-clearTimeout(timer);
-if (err.name === 'AbortError') {
-throw new Error('La conexión tardó demasiado.');
-}
-throw new Error(err.message || 'Error de conexión.');
-}
-}
-
-function normalizarNombre(texto) {
-return String(texto || '')
-.trim()
-.replace(/\s+/g, ' ')
-.toLocaleLowerCase('es')
-.normalize('NFD')
-.replace(/[\u0300-\u036f]/g, '');
-}
-
-function notificar(mensaje) {
-const toast = $`('toast');
-toast.textContent = mensaje;
-toast.classList.remove('hidden');
-clearTimeout(window.__toastTimer);
-window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
-}
-
-function mostrarError(mensaje) {
-$('error-form').textContent = mensaje; $('error-form').classList.remove('hidden');
-}
-
-function limpiarError() {
-$('error-form').textContent = ''; $('error-form').classList.add('hidden');
-}
-
-function cambiarPaso(paso) {
-['paso-inicio', 'paso-regalos', 'confirmacion'].forEach(id => `$(id).classList.add('hidden'));
-if (paso) $(paso).classList.remove('hidden');
-}
-
-function obtenerUrlCompartir() {
-return ${window.location.origin}${window.location.pathname};
-}
-
-function abrirModalCompartir() {
-const url = obtenerUrlCompartir();
-('modal-compartir').classList.remove('hidden');
-}
-
-// Botón Compartir funcional en celular y PC
-$`('btn-compartir').addEventListener('click', async () => {
-const url = obtenerUrlCompartir();
-const datos = {
-title: 'Amigo Secreto "Los de Siempre" 2012',
-text: '¡Crea tu lista de deseos y entra a ver la de los demás!',
-url
-};
-
-if (navigator.share) {
-try {
-await navigator.share(datos);
-return;
-} catch (err) {
-if (err && err.name === 'AbortError') return;
-}
-}
-
-if (navigator.clipboard && navigator.clipboard.writeText) {
-try {
-await navigator.clipboard.writeText(url);
-notificar('¡Enlace copiado al portapapeles!');
-return;
-} catch {}
-}
-
-abrirModalCompartir();
-});
-
-$('btn-copiar-modal').addEventListener('click', async () =&gt; { const input = $('input-enlace-compartir');
-input.select();
-input.setSelectionRange(0, 99999);
-try {
-if (navigator.clipboard && navigator.clipboard.writeText) {
-await navigator.clipboard.writeText(input.value);
-} else {
-document.execCommand('copy');
-}
-notificar('¡Enlace copiado!');
-`$('modal-compartir').classList.add('hidden');
-} catch {
-notificar('Mantén presionado el enlace para copiarlo.');
-}
-});
-
-latex
-('btn-cerrar-modal').addEventListener('click', () =&gt; { 
-
-('modal-compartir').classList.add('hidden');
-});
-
-latex
-('modal-compartir').addEventListener('click', (e) =&gt; { if (e.target === 
-
-('modal-compartir')) {
-$`('modal-compartir').classList.add('hidden');
-}
-});
-
-function abrirSesionParticipante(clave, actualizarHistorial = true) {
-const grupo = gruposParticipantes.get(clave);
-if (!grupo) return;
-
-claveDetalleAbierto = clave;
-$('vista-principal').classList.add('hidden'); $('vista-detalle').classList.remove('hidden');
-renderizarDetalle(grupo);
-
-if (actualizarHistorial) {
-try {
-history.pushState({ participante: clave }, '', #lista-${encodeURIComponent(clave)}`);
-} catch {}
-}
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function cerrarSesionParticipante(actualizarHistorial = true) {
-claveDetalleAbierto = null;
-('vista-principal').classList.remove('hidden');
-
-if (actualizarHistorial && window.location.hash.startsWith('#lista-')) {
-try {
-history.pushState({}, '', window.location.pathname + window.location.search);
-} catch {}
-}
-window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-window.addEventListener('popstate', () => {
-const hash = window.location.hash;
-if (hash.startsWith('#lista-')) {
-const clave = decodeURIComponent(hash.replace('#lista-', ''));
-if (gruposParticipantes.has(clave)) {
-abrirSesionParticipante(clave, false);
-return;
-}
-}
-cerrarSesionParticipante(false);
-});
-
-$`('btn-volver-inicio').addEventListener('click', () => cerrarSesionParticipante(true));
-
-$('btn-agregar-mas-aqui').addEventListener('click', () =&gt; { const grupo = gruposParticipantes.get(claveDetalleAbierto); cerrarSesionParticipante(true); cambiarPaso('paso-inicio'); if (grupo) { $('nombre-participante').value = grupo.nombre;
-$('nombre-participante').dispatchEvent(new Event('input')); } $('nombre-participante').focus();
-});
-
-$('btn-eliminar-tarjeta').addEventListener('click', async () =&gt; { if (!claveDetalleAbierto || !gruposParticipantes.has(claveDetalleAbierto)) return; const grupo = gruposParticipantes.get(claveDetalleAbierto); const ok = window.confirm(¿Eliminar la tarjeta de "{grupo.regalos.length} ${grupo.regalos.length === 1 ? 'deseo' : 'deseos'}?
-);
-if (!ok) return;
-
-const btn = `$('btn-eliminar-tarjeta');
-btn.disabled = true;
-btn.textContent = 'Eliminando...';
-
-try {
-const ids = grupo.regalos.map(r => r.id).filter(Boolean);
-const urlDelete = ids.length > 0
-? ${REST_BASE}?id=in.(${ids.map(encodeURIComponent).join(',')})
-: ${REST_BASE}?participante=eq.${encodeURIComponent(grupo.nombre)};
-
-const resp = await fetchSeguro(urlDelete, {
-method: 'DELETE',
-headers: headersSupabase({ 'Prefer': 'return=minimal' })
-}, 9000);
-
-if (!resp.ok) {
-const txt = await resp.text();
-throw new Error(HTTP ${resp.status}: ${txt});
-}
-
-const restantes = leerRespaldoLocal().filter(item =>
-normalizarNombre(item.participante) !== claveDetalleAbierto
-);
-guardarRespaldoLocal(restantes);
-
-notificar(Tarjeta de ${grupo.nombre} eliminada.`);
-cerrarSesionParticipante(true);
-await cargarListas();
-} catch (err) {
-alert('No se pudo eliminar: ' + err.message);
-} finally {
-btn.disabled = false;
-btn.textContent = '🗑 Eliminar tarjeta';
-}
-});
-
-$('nombre-participante').addEventListener('input', (e) =&gt; { const clave = normalizarNombre(e.target.value); const aviso = $('aviso-existente');
-if (clave && gruposParticipantes.has(clave)) {
-const info = gruposParticipantes.get(clave);
-const total = info.regalos.length;
-aviso.textContent = ✨ "${info.nombre}" ya tiene su tarjeta con {total === 1 ? 'deseo' : 'deseos'}. Los nuevos deseos se sumarán a esa misma tarjeta.`;
-aviso.classList.remove('hidden');
-} else {
-aviso.classList.add('hidden');
-}
-});
-
-latex
-('form-inicio').addEventListener('submit', (e) =&gt; { e.preventDefault(); const ingresado = 
-
-('nombre-participante').value.trim().replace(/\s+/g, ' ');
-const clave = normalizarNombre(ingresado);
-participanteActual = gruposParticipantes.has(clave)
-? gruposParticipantes.get(clave).nombre
-: ingresado;
-
-cantidadDeseos = Number($`('cantidad-deseos').value);
-if (!participanteActual || !Number.isInteger(cantidadDeseos) || cantidadDeseos < 1 || cantidadDeseos > 10) return;
-
-deseosGuardados = 0;
-$('nombre-actual').textContent = participanteActual; $('contador').textContent = 0 de${cantidadDeseos}; $('progreso').style.width = '0%';
-$('form-regalo-wrap').classList.remove('hidden'); $('fin-regalos').classList.add('hidden');
-$('titulo').value = ''; $('foto').value = '';
-$('enlace').value = ''; $('notas').value = '';
-limpiarError();
-actualizarPasoRegalo();
-cambiarPaso('paso-regalos');
-window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-function actualizarPasoRegalo() {
-$('contador').textContent ={cantidadDeseos}; $('progreso').style.width = ``${(deseosGuardados / cantidadDeseos) * 100}%; $('numero-regalo').textContent = Regalo${deseosGuardados + 1}; if (deseosGuardados &gt;= cantidadDeseos) { $('form-regalo-wrap').classList.add('hidden');
-`$('fin-regalos').classList.remove('hidden');
-}
-}
-
-latex
-('form-regalo').addEventListener('submit', async (e) =&gt; { e.preventDefault(); limpiarError(); const boton = 
-
-('btn-agregar');
-boton.disabled = true;
-boton.textContent = 'Guardando...';
-
-const titulo = ('enlace').value.trim();
-const notas = ('foto').files[0];
-let foto_url = null;
-
-try {
-if (!titulo) throw new Error('Escribe el nombre del regalo.');
-if (archivo) {
-if (archivo.size > 5 * 1024 * 1024) throw new Error('La foto supera los 5 MB.');
-if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
-const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
-const nombreArchivo = ${Date.now()}-${Math.random().toString(36).slice(2)}.${extension}`;
-
-boton.textContent = 'Subiendo foto...';
-const uploadResp = await fetchSeguro(``${STORAGE_BASE}/object/fotos-regalos/${nombreArchivo}, {
-method: 'POST',
-headers: headersSupabase({
-'Content-Type': archivo.type,
-'x-upsert': 'false'
-}),
-body: archivo
-}, 12000);
-
-if (!uploadResp.ok) {
-const errTxt = await uploadResp.text();
-throw new Error(Error al subir foto (${uploadResp.status}): latex
-{errTxt}`); } foto_url = `
-
-{STORAGE_BASE}/object/public/fotos-regalos/${nombreArchivo};
-}
-
-const nuevoRegistro = {
-id: local-${Date.now()}-${Math.random().toString(36).slice(2)},
-participante: participanteActual,
-titulo,
-enlace: enlace || null,
-notas: notas || null,
-foto_url,
-reservado: false,
-created_at: new Date().toISOString()
-};
-
-boton.textContent = 'Guardando deseo...';
-const insertResp = await fetchSeguro(REST_BASE, {
-method: 'POST',
-headers: headersSupabase({
-'Content-Type': 'application/json',
-'Prefer': 'return=representation'
-}),
-body: JSON.stringify([{
-participante: participanteActual,
-titulo,
-enlace: enlace || null,
-notas: notas || null,
-foto_url,
-reservado: false
-}])
-}, 9000);
-
-if (!insertResp.ok) {
-const errTxt = await insertResp.text();
-throw new Error(Error al guardar (${insertResp.status}): ${errTxt});
-}
-
-const insertData = await insertResp.json().catch(() => []);
-const guardado = Array.isArray(insertData) && insertData[0] ? insertData[0] : nuevoRegistro;
-
-const respaldo = leerRespaldoLocal();
-respaldo.push(guardado);
-guardarRespaldoLocal(respaldo);
-
-deseosGuardados++;
-`$('form-regalo').reset();
-actualizarPasoRegalo();
-notificar('¡Deseo guardado!');
-} catch (error) {
-mostrarError(error.message || 'No se pudo guardar el regalo.');
-} finally {
-boton.disabled = false;
-boton.textContent = 'Guardar este deseo';
-}
-});
-
-$`('btn-listo').addEventListener('click', async () => {
-cambiarPaso('confirmacion');
-window.scrollTo({ top: 0, behavior: 'smooth' });
-await cargarListas();
-});
-
-$('btn-ver-mi-tarjeta').addEventListener('click', async () =&gt; { const clave = normalizarNombre(participanteActual); if (!gruposParticipantes.has(clave)) { await cargarListas(); } if (gruposParticipantes.has(clave)) { abrirSesionParticipante(clave, true); } else { $('seccion-listas').scrollIntoView({ behavior: 'smooth' });
-}
-});
-
-$('btn-ver-listas').addEventListener('click', () =&gt; { $('seccion-listas').scrollIntoView({ behavior: 'smooth' });
-});
-
-`$('btn-cancelar').addEventListener('click', () => {
-cambiarPaso('paso-inicio');
-window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-$`('btn-actualizar').addEventListener('click', () => cargarListas());
-
-`$('buscar-participante').addEventListener('input', (e) => {
-const termino = normalizarNombre(e.target.value);
-document.querySelectorAll('#lista-participantes .person-card').forEach(card => {
-card.classList.toggle('hidden', !card.dataset.nombre.includes(termino));
-});
-});
-
-function escapar(valor) {
-return String(valor ?? '').replace(/[&<>"']/g, c => ({
-'&': '&', '<': '<', '>': '>', '"': '"', "'": '''
-})[c]);
-}
-
-function urlSegura(valor) {
-try {
-const u = new URL(valor);
-return ['http:', 'https:'].includes(u.protocol) ? u.href : '';
-} catch { return ''; }
-}
-
-function renderizarDetalle(grupo) {
-const { nombre, regalos } = grupo;
-const elegidosCount = regalos.filter(r => r.reservado).length;
-
-('detalle-nombre').textContent = nombre;
-{regalos.length} {elegidosCount > 0 ? · ${elegidosCount} ${elegidosCount === 1 ? 'elegido' : 'elegidos'} : ''}`;
-
-$`('detalle-regalos').innerHTML = regalos.map((r, idx) => {
-const foto = urlSegura(r.foto_url || '');
-const enlace = urlSegura(r.enlace || '');
-const reservado = Boolean(r.reservado);
-
-return &lt;article class="gift-card"&gt; &lt;div&gt;${foto
-? <a href="${escapar(foto)}" target="_blank" rel="noopener noreferrer">
-<img src="${escapar(foto)}" alt="${escapar(r.titulo)}" class="gift-img" loading="lazy">
-</a>:<div class="gift-placeholder">
-<span style="font-size:28px;">🎁</span>
-<span style="margin-top:4px;">Deseo #${idx + 1}&lt;/span&gt; &lt;/div>
-}
-<div class="gift-body">
-<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
-<h3 class="gift-title {escapar(r.titulo)}</h3>
-{r.notas ? <p class="gift-notes"&gt;${escapar(r.notas)}</p>: ''}${enlace ? <a href="${escapar(enlace)}" target="_blank" rel="noopener noreferrer" class="gift-link">Ver dónde comprar ↗</a>: ''} &lt;/div&gt; &lt;/div&gt; &lt;div class="gift-actions"&gt; &lt;button type="button" data-id="${escapar(r.id)}" data-reservado="{reservado ? 'btn-light' : 'btn-emerald'}" style="width:100%;">
-${reservado ? 'Desmarcar como elegido' : 'Elegir este regalo'} &lt;/button&gt; &lt;/div&gt; &lt;/article>;
-}).join('');
-
-`$('detalle-regalos').querySelectorAll('.btn-reserva').forEach(boton => {
-boton.addEventListener('click', () => cambiarReserva(boton.dataset.id, boton.dataset.reservado === 'true'));
-});
-}
-
-function pintarGrupos(data, avisoEstado = '') {
-const contenedor = $`('lista-participantes');
-const grupos = new Map();
-
-(data || []).forEach(regalo => {
-const nombreVisible = (regalo.participante || 'Sin nombre').trim().replace(/\s+/g, ' ');
-const clave = normalizarNombre(nombreVisible) || 'sin-nombre';
-if (!grupos.has(clave)) {
-grupos.set(clave, { nombre: nombreVisible, regalos: [] });
-}
-grupos.get(clave).regalos.push(regalo);
-});
-
-gruposParticipantes = grupos;
-
-if (!grupos.size) {
-contenedor.innerHTML = <div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);"&gt; Todavía no hay tarjetas. ¡Sé el primero en compartir tus deseos! 🎁${avisoEstado ? <div class="alert-warn" style="margin-top:12px;"&gt;${escapar(avisoEstado)}</div>: ''} &lt;/div>;
-return;
-}
-
-const htmlCards = [...grupos.entries()]
-.sort((a, b) => a[1].nombre.localeCompare(b[1].nombre, 'es'))
-.map(([clave, { nombre, regalos }]) => {
-const elegidosCount = regalos.filter(r => r.reservado).length;
-const todosElegidos = elegidosCount === regalos.length;
-
-return &lt;button type="button" data-clave="${escapar(clave)}" data-nombre="{escapar(nombre.charAt(0).toUpperCase())}</div>
-<div style="min-width:0;">
-<h3 class="person-name">{regalos.length} {elegidosCount > 0 ? · ${todosElegidos ? 'Todos elegidos' : ``${elegidosCount} elegido${elegidosCount &gt; 1 ? 's' : ''}}: ''} &lt;/p&gt; &lt;/div&gt; &lt;/div&gt; &lt;span class="go-pill"&gt;Entrar →&lt;/span&gt; &lt;/button>;
-}).join('');
-
-contenedor.innerHTML = htmlCards + (avisoEstado
-? <div class="alert-warn" style="grid-column:1/-1;"&gt;${escapar(avisoEstado)}</div>`
-: '');
-
-contenedor.querySelectorAll('.person-card').forEach(card => {
-card.addEventListener('click', () => abrirSesionParticipante(card.dataset.clave, true));
-});
-
-const termino = normalizarNombre($`('buscar-participante').value);
-contenedor.querySelectorAll('.person-card').forEach(card => {
-card.classList.toggle('hidden', !card.dataset.nombre.includes(termino));
-});
-
-if (claveDetalleAbierto && gruposParticipantes.has(claveDetalleAbierto)) {
-renderizarDetalle(gruposParticipantes.get(claveDetalleAbierto));
-} else if (window.location.hash.startsWith('#lista-')) {
-const claveHash = decodeURIComponent(window.location.hash.replace('#lista-', ''));
-if (gruposParticipantes.has(claveHash)) {
-abrirSesionParticipante(claveHash, false);
-}
-}
-}
-
-async function cargarListas() {
-const contenedor = `$('lista-participantes');
-contenedor.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center; color:var(--muted);">Cargando participantes...</div>';
-
-try {
-const urlSelect = ${REST_BASE}?select=id,participante,titulo,enlace,notas,foto_url,reservado,created_at&order=created_at.asc`;
-const resp = await fetchSeguro(urlSelect, {
-method: 'GET',
-headers: headersSupabase()
-}, 8000);
-
-if (!resp.ok) {
-const txt = await resp.text();
-throw new Error(HTTP${resp.status}: ${txt});
-}
-
-const data = await resp.json();
-guardarRespaldoLocal(Array.isArray(data) ? data : []);
-pintarGrupos(data || []);
-} catch (error) {
-const local = leerRespaldoLocal();
-pintarGrupos(local, Aviso de conexión:${error.message}`);
-}
-}
-
-async function cambiarReserva(id, estabaReservado) {
-const nuevoEstado = !estabaReservado;
-try {
-const resp = await fetchSeguro(${REST_BASE}?id=eq.${encodeURIComponent(id)}, {
-method: 'PATCH',
-headers: headersSupabase({
-'Content-Type': 'application/json',
-'Prefer': 'return=minimal'
-}),
-body: JSON.stringify({ reservado: nuevoEstado })
-}, 8000);
-
-if (!resp.ok) {
-const txt = await resp.text();
-throw new Error(HTTP ${resp.status}: ${txt});
-}
-
-const actualizado = leerRespaldoLocal().map(item =>
-String(item.id) === String(id) ? { ...item, reservado: nuevoEstado } : item
-);
-guardarRespaldoLocal(actualizado);
-
-notificar(nuevoEstado ? 'Regalo marcado como elegido.' : 'El regalo vuelve a estar disponible.');
-await cargarListas();
-} catch (err) {
-alert('No se pudo actualizar: ' + err.message);
-}
-}
-
-cargarListas();
+  const SUPABASE_URL = 'https://oxpwytatrkzdzmjvbehy.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94cHd5dGF0cmt6ZHptanZiZWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODQxNTMsImV4cCI6MjExMjM2MDE1M30.aM4hz2KbtRCkHYNHzgqnvTiYoqjMtD6qytAbyZhjn3g';
+
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const $ = (id) => document.getElementById(id);
+  let participanteActual = '';
+  let cantidadDeseos = 3;
+  let deseosGuardados = 0;
+  let gruposCache = new Map();
+  let participanteAbierto = null;
+  let regaloEnEdicion = null;
+
+  function notificar(mensaje) {
+    const toast = $('toast');
+    toast.textContent = mensaje;
+    toast.classList.remove('hidden');
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+  }
+
+  function mostrarError(mensaje) {
+    $('error-form').textContent = mensaje;
+    $('error-form').classList.remove('hidden');
+  }
+
+  function limpiarError() {
+    $('error-form').textContent = '';
+    $('error-form').classList.add('hidden');
+  }
+
+  function cambiarPaso(paso) {
+    ['paso-inicio', 'paso-regalos', 'confirmacion'].forEach(id => $(id).classList.add('hidden'));
+    if (paso) $(paso).classList.remove('hidden');
+  }
+
+  function abrirParticipante(nombre) {
+    const regalos = gruposCache.get(nombre);
+    if (!regalos) return;
+    participanteAbierto = nombre;
+    $('vista-principal').classList.add('hidden');
+    $('vista-detalle').classList.remove('hidden');
+    $('detalle-nombre').textContent = nombre;
+    $('detalle-cantidad').textContent = `${regalos.length} ${regalos.length === 1 ? 'deseo registrado' : 'deseos registrados'}`;
+
+    $('detalle-regalos').innerHTML = regalos.map((r, i) => {
+      const foto = urlSegura(r.foto_url || '');
+      const enlace = urlSegura(r.enlace || '');
+      return `
+        <article class="gift-card border border-slate-200/80 rounded-3xl overflow-hidden bg-white flex flex-col justify-between shadow-sm">
+          <div>
+            ${foto
+              ? `<div class="relative overflow-hidden bg-rose-50">
+                   <img src="${escapar(foto)}" alt="${escapar(r.titulo)}" class="w-full h-48 object-cover" loading="lazy">
+                   <span class="absolute top-3 left-3 bg-white/90 backdrop-blur text-rose-600 text-[11px] font-extrabold px-2.5 py-1 rounded-full shadow-sm">Deseo #${i + 1}</span>
+                 </div>`
+              : `<div class="h-32 bg-gradient-to-br from-rose-50 via-pink-50 to-amber-50 flex flex-col items-center justify-center relative">
+                   <span class="text-4xl">🎁</span>
+                   <span class="text-[11px] font-extrabold uppercase tracking-wider text-rose-500 mt-1.5">Deseo #${i + 1}</span>
+                 </div>`
+            }
+            <div class="p-5">
+              <h4 class="font-extrabold text-slate-900 text-base sm:text-lg leading-snug">${escapar(r.titulo)}</h4>
+              ${r.notas ? `<p class="text-sm text-slate-600 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2 mt-2.5 whitespace-pre-line">${escapar(r.notas)}</p>` : ''}
+              ${enlace ? `<a href="${escapar(enlace)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-sm font-bold text-rose-600 hover:text-rose-700 hover:underline mt-3.5">Ver dónde comprar ↗</a>` : ''}
+            </div>
+          </div>
+          <div class="p-5 pt-0">
+            <button type="button" data-id="${escapar(r.id)}" class="btn-editar w-full rounded-2xl py-2.5 text-xs font-bold bg-slate-100 text-slate-700 hover:bg-rose-50 hover:text-rose-700 border border-transparent hover:border-rose-200 transition">
+              ✏️ Editar regalo / talla
+            </button>
+          </div>
+        </article>`;
+    }).join('');
+
+    const porId = new Map(regalos.map(item => [String(item.id), item]));
+    $('detalle-regalos').querySelectorAll('.btn-editar').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const reg = porId.get(String(btn.dataset.id));
+        if (!reg) return;
+        regaloEnEdicion = reg;
+        $('edit-titulo').value = reg.titulo || '';
+        $('edit-notas').value = reg.notas || '';
+        $('edit-enlace').value = reg.enlace || '';
+        $('modal-editar').classList.remove('hidden');
+      });
+    });
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  $('btn-volver').addEventListener('click', () => {
+    participanteAbierto = null;
+    $('vista-detalle').classList.add('hidden');
+    $('vista-principal').classList.remove('hidden');
+  });
+
+  $('btn-cerrar-editar').addEventListener('click', () => {
+    regaloEnEdicion = null;
+    $('modal-editar').classList.add('hidden');
+  });
+
+  $('form-editar').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!regaloEnEdicion) return;
+    const btn = $('btn-guardar-editar');
+    btn.disabled = true;
+    btn.textContent = 'Guardando...';
+    try {
+      const { error } = await db.from('regalos').update({
+        titulo: $('edit-titulo').value.trim(),
+        notas: $('edit-notas').value.trim() || null,
+        enlace: $('edit-enlace').value.trim() || null
+      }).eq('id', regaloEnEdicion.id);
+      if (error) throw error;
+      $('modal-editar').classList.add('hidden');
+      regaloEnEdicion = null;
+      notificar('Regalo actualizado.');
+      await cargarListas();
+    } catch (err) {
+      alert('No se pudo actualizar: ' + err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Guardar';
+    }
+  });
+
+  $('btn-eliminar-tarjeta').addEventListener('click', async () => {
+    if (!participanteAbierto) return;
+    if (!confirm(`¿Seguro que quieres eliminar la tarjeta de ${participanteAbierto} y todos sus deseos?`)) return;
+    const { error } = await db.from('regalos').delete().eq('participante', participanteAbierto);
+    if (error) {
+      alert('No se pudo eliminar: ' + error.message);
+      return;
+    }
+    notificar('Tarjeta eliminada.');
+    participanteAbierto = null;
+    $('vista-detalle').classList.add('hidden');
+    $('vista-principal').classList.remove('hidden');
+    await cargarListas();
+  });
+
+  $('form-inicio').addEventListener('submit', (e) => {
+    e.preventDefault();
+    participanteActual = $('nombre-participante').value.trim();
+    cantidadDeseos = Number($('cantidad-deseos').value);
+    if (!participanteActual || !Number.isInteger(cantidadDeseos) || cantidadDeseos < 1 || cantidadDeseos > 10) return;
+
+    deseosGuardados = 0;
+    $('nombre-actual').textContent = participanteActual;
+    $('contador').textContent = `0 de ${cantidadDeseos}`;
+    $('progreso').style.width = '0%';
+    $('form-regalo-wrap').classList.remove('hidden');
+    $('fin-regalos').classList.add('hidden');
+    $('titulo').value = '';
+    $('foto').value = '';
+    $('enlace').value = '';
+    $('notas').value = '';
+    limpiarError();
+    actualizarPasoRegalo();
+    cambiarPaso('paso-regalos');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  function actualizarPasoRegalo() {
+    $('contador').textContent = `${deseosGuardados} de ${cantidadDeseos}`;
+    $('progreso').style.width = `${(deseosGuardados / cantidadDeseos) * 100}%`;
+    $('numero-regalo').textContent = `Regalo ${deseosGuardados + 1}`;
+    if (deseosGuardados >= cantidadDeseos) {
+      $('form-regalo-wrap').classList.add('hidden');
+      $('fin-regalos').classList.remove('hidden');
+    }
+  }
+
+  $('form-regalo').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    limpiarError();
+    const boton = $('btn-agregar');
+    boton.disabled = true;
+    boton.textContent = 'Guardando...';
+
+    const titulo = $('titulo').value.trim();
+    const enlace = $('enlace').value.trim();
+    const notas = $('notas').value.trim();
+    const archivo = $('foto').files[0];
+    let foto_url = null;
+
+    try {
+      if (!titulo) throw new Error('Escribe el nombre del regalo.');
+      if (archivo) {
+        if (archivo.size > 5 * 1024 * 1024) throw new Error('La foto supera los 5 MB.');
+        if (!archivo.type.startsWith('image/')) throw new Error('El archivo debe ser una imagen.');
+        const extension = (archivo.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const nombreArchivo = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+        const { error: uploadError } = await db.storage.from('fotos-regalos').upload(nombreArchivo, archivo, {
+          cacheControl: '3600', upsert: false, contentType: archivo.type
+        });
+        if (uploadError) throw uploadError;
+        const { data: urlData } = db.storage.from('fotos-regalos').getPublicUrl(nombreArchivo);
+        foto_url = urlData.publicUrl;
+      }
+
+      const { error: insertError } = await db.from('regalos').insert([{
+        participante: participanteActual,
+        titulo,
+        enlace: enlace || null,
+        notas: notas || null,
+        foto_url,
+        reservado: false
+      }]);
+      if (insertError) throw insertError;
+
+      deseosGuardados++;
+      $('form-regalo').reset();
+      actualizarPasoRegalo();
+    } catch (error) {
+      console.error(error);
+      mostrarError(error.message || 'No se pudo guardar el regalo.');
+    } finally {
+      boton.disabled = false;
+      boton.textContent = 'Guardar este deseo';
+    }
+  });
+
+  $('btn-listo').addEventListener('click', async () => {
+    cambiarPaso('confirmacion');
+    await cargarListas();
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  $('btn-ver-listas').addEventListener('click', () => {
+    $('seccion-listas').scrollIntoView({behavior: 'smooth'});
+  });
+
+  $('btn-cancelar').addEventListener('click', () => {
+    cambiarPaso('paso-inicio');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  });
+
+  $('btn-actualizar').addEventListener('click', cargarListas);
+
+  $('btn-compartir').addEventListener('click', async () => {
+    const url = window.location.href;
+    const datos = { title: 'Amigo Secreto Los de Siempre 2012', text: '¡Crea tu lista de deseos y descubre qué quieren los demás!', url };
+    try {
+      if (navigator.share) {
+        await navigator.share(datos);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        notificar('¡Enlace copiado! Ya puedes enviarlo a tus amigos.');
+      } else {
+        window.prompt('Copia este enlace y compártelo con tus amigos:', url);
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') window.prompt('Copia este enlace:', url);
+    }
+  });
+
+  $('buscar-participante').addEventListener('input', (e) => {
+    const termino = e.target.value.trim().toLocaleLowerCase('es');
+    document.querySelectorAll('#lista-participantes button').forEach(item => {
+      item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
+    });
+  });
+
+  function escapar(valor) {
+    return String(valor ?? '').replace(/[&<>"']/g, c => ({
+      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+    })[c]);
+  }
+
+  function urlSegura(valor) {
+    try {
+      const u = new URL(valor);
+      return ['http:', 'https:'].includes(u.protocol) ? u.href : '';
+    } catch { return ''; }
+  }
+
+  async function cargarListas() {
+    const contenedor = $('lista-participantes');
+    contenedor.innerHTML = '<div class="col-span-full glass-card rounded-3xl p-8 text-center text-slate-400 font-medium">Cargando listas...</div>';
+
+    const { data, error } = await db.from('regalos')
+      .select('id, participante, titulo, enlace, notas, foto_url, created_at')
+      .order('created_at', { ascending: true });
+
+    if (error) {
+      console.error(error);
+      contenedor.innerHTML = `<div class="col-span-full bg-red-50 border border-red-200 text-red-700 rounded-3xl p-5 text-sm font-medium">No se pudieron cargar las listas: ${escapar(error.message)}</div>`;
+      return;
+    }
+
+    const grupos = new Map();
+    (data || []).forEach(regalo => {
+      const nombre = (regalo.participante || 'Sin nombre').trim();
+      if (!grupos.has(nombre)) grupos.set(nombre, []);
+      grupos.get(nombre).push(regalo);
+    });
+
+    gruposCache = grupos;
+
+    if (!grupos.size) {
+      contenedor.innerHTML = '<div class="col-span-full glass-card rounded-3xl p-10 text-center text-slate-500">Todavía no hay listas. ¡Sé el primero en compartir tus deseos! 🎁</div>';
+      return;
+    }
+
+    const avatares = [
+      'from-rose-500 to-pink-600',
+      'from-amber-500 to-orange-600',
+      'from-emerald-500 to-teal-600',
+      'from-indigo-500 to-purple-600',
+      'from-sky-500 to-blue-600'
+    ];
+
+    contenedor.innerHTML = [...grupos.entries()].sort((a,b) => a[0].localeCompare(b[0], 'es')).map(([nombre, regalos], idx) => {
+      const gradiente = avatares[idx % avatares.length];
+      const inicial = nombre.charAt(0).toUpperCase();
+      return `
+        <button type="button" data-participante="${escapar(nombre)}" data-nombre="${escapar(nombre.toLocaleLowerCase('es'))}"
+          class="gift-card text-left glass-card border border-white rounded-3xl p-5 flex items-center justify-between gap-3.5 hover:bg-white">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <span class="shrink-0 w-12 h-12 rounded-2xl bg-gradient-to-br ${gradiente} text-white font-extrabold text-lg grid place-items-center shadow-sm">
+              ${escapar(inicial)}
+            </span>
+            <div class="min-w-0">
+              <span class="font-extrabold text-slate-900 text-base sm:text-lg block truncate">${escapar(nombre)}</span>
+              <span class="block text-xs sm:text-sm font-medium text-slate-500 mt-0.5">${regalos.length} ${regalos.length === 1 ? 'deseo' : 'deseos'}</span>
+            </div>
+          </div>
+          <span class="shrink-0 text-xs font-extrabold text-rose-600 bg-rose-50 border border-rose-200/70 px-3.5 py-2 rounded-xl">
+            Ver →
+          </span>
+        </button>`;
+    }).join('');
+
+    contenedor.querySelectorAll('button[data-participante]').forEach(boton => {
+      boton.addEventListener('click', () => abrirParticipante(boton.dataset.participante));
+    });
+
+    const termino = $('buscar-participante').value.trim().toLocaleLowerCase('es');
+    contenedor.querySelectorAll('button[data-participante]').forEach(item => {
+      item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
+    });
+
+    if (participanteAbierto && gruposCache.has(participanteAbierto)) {
+      abrirParticipante(participanteAbierto);
+    }
+  }
+
+  cargarListas();
 </script>
 </body>
 </html>

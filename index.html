@@ -11,9 +11,10 @@
     body { background: #faf9f7; }
     .soft-shadow { box-shadow: 0 14px 40px rgba(31, 41, 55, .055); }
     .step { animation: appear .28s ease-out; }
-    summary::-webkit-details-marker { display: none; }
-    .chevron { transition: transform .2s ease; }
-    details[open] .chevron { transform: rotate(180deg); }
+    .person-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+    .person-card:hover { transform: translateY(-3px); box-shadow: 0 16px 32px rgba(244, 63, 94, .10); border-color: #fecdd3; }
+    .gift-card { transition: transform .18s ease, box-shadow .18s ease; }
+    .gift-card:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(31, 41, 55, .07); }
     @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
@@ -21,7 +22,7 @@
   </style>
 </head>
 <body class="min-h-screen text-slate-800">
-  <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
+  <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
     <header class="text-center mb-10">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white soft-shadow text-2xl mb-4">🎁</div>
       <p class="text-xs font-bold uppercase tracking-[.22em] text-rose-500 mb-2">Una sorpresa empieza aquí</p>
@@ -31,120 +32,156 @@
       <p class="text-slate-500 mt-3 max-w-md mx-auto">Crea tu lista de deseos y ayuda a los demás a encontrar el regalo perfecto.</p>
     </header>
 
-    <!-- Paso 1: participante y cantidad -->
-    <section id="paso-inicio" class="step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
-      <div class="flex items-center gap-2 mb-3">
-        <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 grid place-items-center text-xs font-bold">1</span>
-        <p class="text-xs font-bold uppercase tracking-widest text-rose-500">Tu lista</p>
-      </div>
-      <h2 class="text-2xl font-bold mb-2">Crea o amplía tu lista de deseos</h2>
-      <p class="text-slate-500 mb-6">Escribe tu nombre y dinos cuántos regalos quieres agregar.</p>
-      <form id="form-inicio" class="space-y-4">
-        <div>
-          <label for="nombre-participante" class="block text-sm font-semibold mb-1.5">¿Cómo te llamas?</label>
-          <input id="nombre-participante" maxlength="60" required placeholder="Tu nombre"
-            class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
-          <p id="aviso-existente" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2"></p>
+    <!-- VISTA PRINCIPAL (Registro + Tarjetas de participantes) -->
+    <div id="vista-principal">
+      <!-- Paso 1: participante y cantidad -->
+      <section id="paso-inicio" class="step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
+        <div class="flex items-center gap-2 mb-3">
+          <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 grid place-items-center text-xs font-bold">1</span>
+          <p class="text-xs font-bold uppercase tracking-widest text-rose-500">Tu lista</p>
         </div>
-        <div>
-          <label for="cantidad-deseos" class="block text-sm font-semibold mb-1.5">¿Cuántos deseos vas a agregar ahora?</label>
-          <select id="cantidad-deseos" required class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-rose-300">
-            <option value="1">1 regalo</option><option value="2">2 regalos</option>
-            <option value="3" selected>3 regalos</option><option value="4">4 regalos</option>
-            <option value="5">5 regalos</option><option value="6">6 regalos</option>
-            <option value="7">7 regalos</option><option value="8">8 regalos</option>
-            <option value="9">9 regalos</option><option value="10">10 regalos</option>
-          </select>
-        </div>
-        <button class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl py-3 transition">Continuar <span aria-hidden="true">→</span></button>
-      </form>
-    </section>
-
-    <!-- Paso 2: registrar deseos uno por uno -->
-    <section id="paso-regalos" class="step hidden max-w-2xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
-      <div class="flex items-start justify-between gap-3 mb-5">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-2">Paso 2 de 2</p>
-          <h2 class="text-2xl font-bold">Tu lista de deseos</h2>
-          <p class="text-slate-500 mt-1">Participante: <strong id="nombre-actual" class="text-slate-700"></strong></p>
-        </div>
-        <span id="contador" class="shrink-0 bg-rose-50 text-rose-700 rounded-full px-3 py-1.5 text-sm font-bold">0 de 3</span>
-      </div>
-
-      <div class="h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
-        <div id="progreso" class="h-full bg-rose-500 rounded-full transition-all" style="width:0%"></div>
-      </div>
-
-      <div id="form-regalo-wrap">
-        <h3 id="numero-regalo" class="font-bold text-lg mb-4">Regalo 1</h3>
-        <form id="form-regalo" class="space-y-4">
+        <h2 class="text-2xl font-bold mb-2">Crea o amplía tu lista de deseos</h2>
+        <p class="text-slate-500 mb-6">Escribe tu nombre y dinos cuántos regalos quieres agregar.</p>
+        <form id="form-inicio" class="space-y-4">
           <div>
-            <label for="titulo" class="block text-sm font-semibold mb-1.5">¿Qué regalo te gustaría?</label>
-            <input id="titulo" maxlength="120" required placeholder="Ej. Audífonos inalámbricos"
+            <label for="nombre-participante" class="block text-sm font-semibold mb-1.5">¿Cómo te llamas?</label>
+            <input id="nombre-participante" maxlength="60" required placeholder="Tu nombre"
               class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
+            <p id="aviso-existente" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2"></p>
           </div>
           <div>
-            <label for="foto" class="block text-sm font-semibold mb-1.5">Foto del regalo <span class="font-normal text-slate-400">(opcional)</span></label>
-            <input id="foto" type="file" accept="image/*"
-              class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm file:mr-3 file:border-0 file:bg-rose-50 file:text-rose-700 file:font-semibold file:px-3 file:py-2 file:rounded-lg" />
-            <p class="text-xs text-slate-400 mt-1">Puedes subir una imagen JPG, PNG o WEBP (máximo 5 MB).</p>
+            <label for="cantidad-deseos" class="block text-sm font-semibold mb-1.5">¿Cuántos deseos vas a agregar ahora?</label>
+            <select id="cantidad-deseos" required class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-rose-300">
+              <option value="1">1 regalo</option><option value="2">2 regalos</option>
+              <option value="3" selected>3 regalos</option><option value="4">4 regalos</option>
+              <option value="5">5 regalos</option><option value="6">6 regalos</option>
+              <option value="7">7 regalos</option><option value="8">8 regalos</option>
+              <option value="9">9 regalos</option><option value="10">10 regalos</option>
+            </select>
           </div>
-          <div>
-            <label for="enlace" class="block text-sm font-semibold mb-1.5">Link para comprar o ver el producto <span class="font-normal text-slate-400">(opcional)</span></label>
-            <input id="enlace" type="url" placeholder="https://..."
-              class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
-          </div>
-          <div>
-            <label for="notas" class="block text-sm font-semibold mb-1.5">Detalles adicionales <span class="font-normal text-slate-400">(opcional)</span></label>
-            <textarea id="notas" rows="2" maxlength="500" placeholder="Talla, color, modelo u otra indicación..."
-              class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300"></textarea>
-          </div>
-          <p id="error-form" class="hidden text-sm text-red-600" role="alert"></p>
-          <button id="btn-agregar" type="submit" class="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold rounded-xl py-3 transition">Guardar este deseo</button>
+          <button class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl py-3 transition">Continuar <span aria-hidden="true">→</span></button>
         </form>
-      </div>
+      </section>
 
-      <div id="fin-regalos" class="hidden text-center py-6">
-        <div class="text-5xl mb-3">🥳</div>
-        <h3 class="text-2xl font-bold">¡Tus deseos están listos!</h3>
-        <p class="text-slate-500 mt-2">Ya registraste todos tus regalos en tu tarjeta. Pulsa listo para verla.</p>
-        <button id="btn-listo" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3">¡Listo, publicar mi tarjeta!</button>
-      </div>
-      <button id="btn-cancelar" type="button" class="mt-4 text-sm text-slate-400 hover:text-slate-600">Cancelar y volver</button>
-    </section>
-
-    <!-- Confirmación -->
-    <section id="confirmacion" class="hidden step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-8 text-center soft-shadow">
-      <div class="text-5xl mb-3">💝</div>
-      <h2 class="text-2xl font-bold">¡Tarjeta actualizada!</h2>
-      <p class="text-slate-500 mt-2">Todos tus deseos ya aparecen reunidos en tu tarjeta.</p>
-      <button id="btn-ver-listas" class="mt-6 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl px-6 py-3">Ver listas de deseos</button>
-    </section>
-
-    <!-- Listas públicas: una tarjeta única por participante -->
-    <section id="seccion-listas" class="mt-12">
-      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-1">Todos participan</p>
-          <h2 class="text-2xl font-extrabold">Tarjetas de deseos</h2>
-          <p class="text-slate-500 text-sm mt-1">Cada tarjeta reúne todos los deseos de un participante.</p>
+      <!-- Paso 2: registrar deseos uno por uno -->
+      <section id="paso-regalos" class="step hidden max-w-2xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
+        <div class="flex items-start justify-between gap-3 mb-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-2">Paso 2 de 2</p>
+            <h2 class="text-2xl font-bold">Tu lista de deseos</h2>
+            <p class="text-slate-500 mt-1">Participante: <strong id="nombre-actual" class="text-slate-700"></strong></p>
+          </div>
+          <span id="contador" class="shrink-0 bg-rose-50 text-rose-700 rounded-full px-3 py-1.5 text-sm font-bold">0 de 3</span>
         </div>
-        <div class="flex gap-2 self-start sm:self-auto">
-          <button id="btn-compartir" class="text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 rounded-xl px-4 py-2.5">Compartir página ↗</button>
-          <button id="btn-actualizar" class="text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-3 py-2.5" aria-label="Actualizar listas">↻</button>
+
+        <div class="h-2 bg-slate-100 rounded-full overflow-hidden mb-6">
+          <div id="progreso" class="h-full bg-rose-500 rounded-full transition-all" style="width:0%"></div>
         </div>
+
+        <div id="form-regalo-wrap">
+          <h3 id="numero-regalo" class="font-bold text-lg mb-4">Regalo 1</h3>
+          <form id="form-regalo" class="space-y-4">
+            <div>
+              <label for="titulo" class="block text-sm font-semibold mb-1.5">¿Qué regalo te gustaría?</label>
+              <input id="titulo" maxlength="120" required placeholder="Ej. Audífonos inalámbricos"
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
+            </div>
+            <div>
+              <label for="foto" class="block text-sm font-semibold mb-1.5">Foto del regalo <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="foto" type="file" accept="image/*"
+                class="w-full border border-slate-200 rounded-xl px-3 py-2.5 text-sm file:mr-3 file:border-0 file:bg-rose-50 file:text-rose-700 file:font-semibold file:px-3 file:py-2 file:rounded-lg" />
+              <p class="text-xs text-slate-400 mt-1">Puedes subir una imagen JPG, PNG o WEBP (máximo 5 MB).</p>
+            </div>
+            <div>
+              <label for="enlace" class="block text-sm font-semibold mb-1.5">Link para comprar o ver el producto <span class="font-normal text-slate-400">(opcional)</span></label>
+              <input id="enlace" type="url" placeholder="https://..."
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
+            </div>
+            <div>
+              <label for="notas" class="block text-sm font-semibold mb-1.5">Detalles adicionales <span class="font-normal text-slate-400">(opcional)</span></label>
+              <textarea id="notas" rows="2" maxlength="500" placeholder="Talla, color, modelo u otra indicación..."
+                class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300"></textarea>
+            </div>
+            <p id="error-form" class="hidden text-sm text-red-600" role="alert"></p>
+            <button id="btn-agregar" type="submit" class="w-full bg-rose-600 hover:bg-rose-700 disabled:opacity-60 text-white font-bold rounded-xl py-3 transition">Guardar este deseo</button>
+          </form>
+        </div>
+
+        <div id="fin-regalos" class="hidden text-center py-6">
+          <div class="text-5xl mb-3">🥳</div>
+          <h3 class="text-2xl font-bold">¡Tus deseos están listos!</h3>
+          <p class="text-slate-500 mt-2">Ya registraste todos tus regalos en tu tarjeta. Pulsa listo para publicar.</p>
+          <button id="btn-listo" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3">¡Listo, publicar mi tarjeta!</button>
+        </div>
+        <button id="btn-cancelar" type="button" class="mt-4 text-sm text-slate-400 hover:text-slate-600">Cancelar y volver</button>
+      </section>
+
+      <!-- Confirmación -->
+      <section id="confirmacion" class="hidden step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-8 text-center soft-shadow">
+        <div class="text-5xl mb-3">💝</div>
+        <h2 class="text-2xl font-bold">¡Tarjeta publicada!</h2>
+        <p class="text-slate-500 mt-2">Tu tarjeta ya aparece abajo. Haz clic en ella cuando quieras ver tus deseos.</p>
+        <div class="mt-6 flex flex-col sm:flex-row gap-3 justify-center">
+          <button id="btn-ver-mi-tarjeta" class="bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl px-6 py-3">Abrir mi tarjeta</button>
+          <button id="btn-ver-listas" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-xl px-6 py-3">Ver todos</button>
+        </div>
+      </section>
+
+      <!-- Listado de tarjetas de participantes (sin desplegar contenido) -->
+      <section id="seccion-listas" class="mt-12">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
+          <div>
+            <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-1">Todos participan</p>
+            <h2 class="text-2xl font-extrabold">Participantes con deseos</h2>
+            <p class="text-slate-500 text-sm mt-1">Haz clic en la tarjeta de alguien para entrar a ver su lista de regalos.</p>
+          </div>
+          <div class="flex gap-2 self-start sm:self-auto">
+            <button id="btn-compartir" class="text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 rounded-xl px-4 py-2.5">Compartir página ↗</button>
+            <button id="btn-actualizar" class="text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-3 py-2.5" aria-label="Actualizar listas">↻</button>
+          </div>
+        </div>
+
+        <div class="mb-5">
+          <input id="buscar-participante" type="search" placeholder="Buscar a alguien por su nombre..."
+            class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-200" />
+        </div>
+
+        <div id="lista-participantes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div class="col-span-full bg-white rounded-2xl p-6 text-center text-slate-400">Cargando participantes...</div>
+        </div>
+      </section>
+    </div>
+
+    <!-- NUEVA SESIÓN / VISTA DEDICADA DEL PARTICIPANTE SELECCIONADO -->
+    <section id="vista-detalle" class="hidden step max-w-4xl mx-auto">
+      <div class="mb-6 flex items-center justify-between gap-3">
+        <button id="btn-volver-inicio" type="button"
+          class="inline-flex items-center gap-2 bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-bold text-sm rounded-xl px-4 py-2.5 soft-shadow transition">
+          <span>←</span> Volver a todos los participantes
+        </button>
+        <button id="btn-agregar-mas-aqui" type="button"
+          class="text-sm font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-xl px-4 py-2.5 transition">
+          + Agregar más deseos
+        </button>
       </div>
 
-      <div class="mb-5">
-        <input id="buscar-participante" type="search" placeholder="Buscar a alguien por su nombre..."
-          class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-200" />
-      </div>
+      <div class="bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+          <div class="flex items-center gap-4">
+            <div id="detalle-avatar" class="w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 font-extrabold text-2xl grid place-items-center shrink-0">?</div>
+            <div>
+              <p class="text-xs font-bold uppercase tracking-widest text-rose-500">Lista de deseos de</p>
+              <h2 id="detalle-nombre" class="text-2xl sm:text-3xl font-extrabold text-slate-900">Participante</h2>
+              <p id="detalle-resumen" class="text-sm text-slate-500 mt-0.5">0 deseos</p>
+            </div>
+          </div>
+          <span class="self-start sm:self-center text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200 px-3 py-1.5 rounded-full">
+            Marca un regalo si lo vas a obsequiar
+          </span>
+        </div>
 
-      <div id="lista-participantes" class="space-y-4">
-        <div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando tarjetas...</div>
+        <div id="detalle-regalos" class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </div>
-
-      <p class="text-xs text-slate-400 mt-5 text-center">Al elegir un regalo, puedes marcarlo como elegido para evitar que otra persona compre el mismo.</p>
     </section>
 
     <footer class="text-center mt-12 pb-5 space-y-1">
@@ -165,7 +202,8 @@
   let participanteActual = '';
   let cantidadDeseos = 3;
   let deseosGuardados = 0;
-  let participantesExistentes = new Map(); // clave normalizada -> { nombreOriginal, total }
+  let gruposParticipantes = new Map(); // clave normalizada -> { nombre, regalos: [] }
+  let claveDetalleAbierto = null;
 
   function normalizarNombre(texto) {
     return String(texto || '')
@@ -199,13 +237,68 @@
     if (paso) $(paso).classList.remove('hidden');
   }
 
-  // Detecta en tiempo real si el participante ya tiene una tarjeta creada
+  // Abrir sesión/vista individual de un participante
+  function abrirSesionParticipante(clave, actualizarHistorial = true) {
+    const grupo = gruposParticipantes.get(clave);
+    if (!grupo) return;
+
+    claveDetalleAbierto = clave;
+    $('vista-principal').classList.add('hidden');
+    $('vista-detalle').classList.remove('hidden');
+
+    renderizarDetalle(grupo);
+
+    if (actualizarHistorial) {
+      history.pushState({ participante: clave }, '', `#lista-${encodeURIComponent(clave)}`);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // Volver a la vista principal con todas las tarjetas
+  function cerrarSesionParticipante(actualizarHistorial = true) {
+    claveDetalleAbierto = null;
+    $('vista-detalle').classList.add('hidden');
+    $('vista-principal').classList.remove('hidden');
+
+    if (actualizarHistorial && window.location.hash.startsWith('#lista-')) {
+      history.pushState({}, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('popstate', () => {
+    const hash = window.location.hash;
+    if (hash.startsWith('#lista-')) {
+      const clave = decodeURIComponent(hash.replace('#lista-', ''));
+      if (gruposParticipantes.has(clave)) {
+        abrirSesionParticipante(clave, false);
+        return;
+      }
+    }
+    cerrarSesionParticipante(false);
+  });
+
+  $('btn-volver-inicio').addEventListener('click', () => cerrarSesionParticipante(true));
+
+  $('btn-agregar-mas-aqui').addEventListener('click', () => {
+    const grupo = gruposParticipantes.get(claveDetalleAbierto);
+    cerrarSesionParticipante(true);
+    cambiarPaso('paso-inicio');
+    if (grupo) {
+      $('nombre-participante').value = grupo.nombre;
+      $('nombre-participante').dispatchEvent(new Event('input'));
+    }
+    $('nombre-participante').focus();
+  });
+
+  // Detecta si el nombre ya tiene tarjeta creada
   $('nombre-participante').addEventListener('input', (e) => {
     const clave = normalizarNombre(e.target.value);
     const aviso = $('aviso-existente');
-    if (clave && participantesExistentes.has(clave)) {
-      const info = participantesExistentes.get(clave);
-      aviso.textContent = `✨ "${info.nombreOriginal}" ya tiene una tarjeta con ${info.total} ${info.total === 1 ? 'deseo' : 'deseos'}. Los nuevos deseos se sumarán a esa misma tarjeta.`;
+    if (clave && gruposParticipantes.has(clave)) {
+      const info = gruposParticipantes.get(clave);
+      const total = info.regalos.length;
+      aviso.textContent = `✨ "${info.nombre}" ya tiene su tarjeta con ${total} ${total === 1 ? 'deseo' : 'deseos'}. Los nuevos deseos se guardarán en esa misma tarjeta.`;
       aviso.classList.remove('hidden');
     } else {
       aviso.classList.add('hidden');
@@ -216,9 +309,8 @@
     e.preventDefault();
     const ingresado = $('nombre-participante').value.trim().replace(/\s+/g, ' ');
     const clave = normalizarNombre(ingresado);
-    // Si ya existe, conserva exactamente el mismo nombre registrado para unificar la tarjeta
-    participanteActual = participantesExistentes.has(clave)
-      ? participantesExistentes.get(clave).nombreOriginal
+    participanteActual = gruposParticipantes.has(clave)
+      ? gruposParticipantes.get(clave).nombre
       : ingresado;
 
     cantidadDeseos = Number($('cantidad-deseos').value);
@@ -289,121 +381,4 @@
       if (insertError) throw insertError;
 
       deseosGuardados++;
-      $('form-regalo').reset();
-      actualizarPasoRegalo();
-    } catch (error) {
-      console.error(error);
-      mostrarError(error.message || 'No se pudo guardar el regalo.');
-    } finally {
-      boton.disabled = false;
-      boton.textContent = 'Guardar este deseo';
-    }
-  });
-
-  $('btn-listo').addEventListener('click', async () => {
-    cambiarPaso('confirmacion');
-    await cargarListas();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  $('btn-ver-listas').addEventListener('click', () => {
-    $('seccion-listas').scrollIntoView({ behavior: 'smooth' });
-  });
-
-  $('btn-cancelar').addEventListener('click', () => {
-    cambiarPaso('paso-inicio');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  $('btn-actualizar').addEventListener('click', cargarListas);
-
-  $('btn-compartir').addEventListener('click', async () => {
-    const url = window.location.href;
-    const datos = {
-      title: 'Amigo Secreto Los de Siempre 2012',
-      text: '¡Crea tu lista de deseos y descubre qué quieren los demás!',
-      url
-    };
-    try {
-      if (navigator.share) {
-        await navigator.share(datos);
-      } else if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(url);
-        notificar('¡Enlace copiado! Ya puedes enviarlo a tus amigos.');
-      } else {
-        window.prompt('Copia este enlace y compártelo con tus amigos:', url);
-      }
-    } catch (error) {
-      if (error.name !== 'AbortError') notificar('No se pudo compartir el enlace.');
-    }
-  });
-
-  $('buscar-participante').addEventListener('input', (e) => {
-    const termino = normalizarNombre(e.target.value);
-    document.querySelectorAll('#lista-participantes details').forEach(item => {
-      item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
-    });
-  });
-
-  function escapar(valor) {
-    return String(valor ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    })[c]);
-  }
-
-  function urlSegura(valor) {
-    try {
-      const u = new URL(valor);
-      return ['http:', 'https:'].includes(u.protocol) ? u.href : '';
-    } catch { return ''; }
-  }
-
-  async function cargarListas() {
-    const contenedor = $('lista-participantes');
-    contenedor.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando tarjetas...</div>';
-
-    const { data, error } = await db.from('regalos')
-      .select('id, participante, titulo, enlace, notas, foto_url, reservado, created_at')
-      .order('created_at', { ascending: true });
-
-    if (error) {
-      console.error(error);
-      contenedor.innerHTML = `<div class="bg-red-50 text-red-700 rounded-2xl p-5">No se pudieron cargar las listas: ${escapar(error.message)}</div>`;
-      return;
-    }
-
-    // Agrupa por nombre normalizado para que todo quede en una sola tarjeta por persona
-    const grupos = new Map();
-    (data || []).forEach(regalo => {
-      const nombreVisible = (regalo.participante || 'Sin nombre').trim().replace(/\s+/g, ' ');
-      const clave = normalizarNombre(nombreVisible) || 'sin-nombre';
-      if (!grupos.has(clave)) {
-        grupos.set(clave, { nombre: nombreVisible, regalos: [] });
-      }
-      grupos.get(clave).regalos.push(regalo);
-    });
-
-    participantesExistentes = new Map(
-      [...grupos.entries()].map(([clave, info]) => [clave, { nombreOriginal: info.nombre, total: info.regalos.length }])
-    );
-
-    if (!grupos.size) {
-      contenedor.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-slate-500">Todavía no hay tarjetas. ¡Sé el primero en compartir tus deseos! 🎁</div>';
-      return;
-    }
-
-    contenedor.innerHTML = [...grupos.entries()]
-      .sort((a, b) => a[1].nombre.localeCompare(b[1].nombre, 'es'))
-      .map(([clave, { nombre, regalos }], indice) => {
-        const elegidosCount = regalos.filter(r => r.reservado).length;
-
-        const filasDeseos = regalos.map((r, idx) => {
-          const foto = urlSegura(r.foto_url || '');
-          const enlace = urlSegura(r.enlace || '');
-          const reservado = Boolean(r.reservado);
-
-          return `
-            <div class="py-4 first:pt-2 last:pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${reservado ? 'opacity-75' : ''}">
-              <div class="flex items-start gap-3.5 min-w-0">
-                ${foto
-                  ? `<a href="${escapar(foto)}" target="_blank" rel="noopener noreferrer" class="shrink-0">
+      $('form-regalo').reset()

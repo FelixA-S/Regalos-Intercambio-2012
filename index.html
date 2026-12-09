@@ -11,38 +11,43 @@
     body { background: #faf9f7; }
     .soft-shadow { box-shadow: 0 14px 40px rgba(31, 41, 55, .055); }
     .step { animation: appear .28s ease-out; }
-    .glass-top { background: rgba(250,249,247,.88); backdrop-filter: blur(12px); }
-    .gift-card { transition: transform .18s ease, box-shadow .18s ease; }
-    .gift-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(31,41,55,.08); }
-    summary::-webkit-details-marker { display:none; }
+    summary::-webkit-details-marker { display: none; }
     .chevron { transition: transform .2s ease; }
     details[open] .chevron { transform: rotate(180deg); }
-    @keyframes appear { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; } }
+    @keyframes appear { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
   </style>
 </head>
 <body class="min-h-screen text-slate-800">
-  <main class="max-w-5xl mx-auto px-4 py-8 sm:py-12">
+  <main class="max-w-4xl mx-auto px-4 py-8 sm:py-12">
     <header class="text-center mb-10">
       <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-white soft-shadow text-2xl mb-4">🎁</div>
       <p class="text-xs font-bold uppercase tracking-[.22em] text-rose-500 mb-2">Una sorpresa empieza aquí</p>
-      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">Amigo Secreto <span class="text-rose-500">"Los de Siempre"</span> <span class="text-slate-400">2012</span></h1>
+      <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900">
+        Amigo Secreto <span class="text-rose-500">"Los de Siempre"</span> <span class="text-slate-400">2012</span>
+      </h1>
       <p class="text-slate-500 mt-3 max-w-md mx-auto">Crea tu lista de deseos y ayuda a los demás a encontrar el regalo perfecto.</p>
     </header>
 
     <!-- Paso 1: participante y cantidad -->
     <section id="paso-inicio" class="step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 soft-shadow">
-      <div class="flex items-center gap-2 mb-3"><span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 grid place-items-center text-xs font-bold">1</span><p class="text-xs font-bold uppercase tracking-widest text-rose-500">Tu lista</p></div>
-      <h2 class="text-2xl font-bold mb-2">Crea tu lista de deseos</h2>
-      <p class="text-slate-500 mb-6">Escribe tu nombre y dinos cuántos regalos o deseos quieres agregar.</p>
+      <div class="flex items-center gap-2 mb-3">
+        <span class="w-7 h-7 rounded-full bg-rose-100 text-rose-700 grid place-items-center text-xs font-bold">1</span>
+        <p class="text-xs font-bold uppercase tracking-widest text-rose-500">Tu lista</p>
+      </div>
+      <h2 class="text-2xl font-bold mb-2">Crea o amplía tu lista de deseos</h2>
+      <p class="text-slate-500 mb-6">Escribe tu nombre y dinos cuántos regalos quieres agregar.</p>
       <form id="form-inicio" class="space-y-4">
         <div>
           <label for="nombre-participante" class="block text-sm font-semibold mb-1.5">¿Cómo te llamas?</label>
           <input id="nombre-participante" maxlength="60" required placeholder="Tu nombre"
             class="w-full border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-300" />
+          <p id="aviso-existente" class="hidden text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 mt-2"></p>
         </div>
         <div>
-          <label for="cantidad-deseos" class="block text-sm font-semibold mb-1.5">¿Cuántos deseos tendrá tu lista?</label>
+          <label for="cantidad-deseos" class="block text-sm font-semibold mb-1.5">¿Cuántos deseos vas a agregar ahora?</label>
           <select id="cantidad-deseos" required class="w-full border border-slate-200 rounded-xl px-4 py-3 bg-white outline-none focus:ring-2 focus:ring-rose-300">
             <option value="1">1 regalo</option><option value="2">2 regalos</option>
             <option value="3" selected>3 regalos</option><option value="4">4 regalos</option>
@@ -101,9 +106,9 @@
 
       <div id="fin-regalos" class="hidden text-center py-6">
         <div class="text-5xl mb-3">🥳</div>
-        <h3 class="text-2xl font-bold">¡Tu lista está completa!</h3>
-        <p class="text-slate-500 mt-2">Ya registraste todos tus deseos. Pulsa listo para compartirla.</p>
-        <button id="btn-listo" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3">¡Listo, publicar mi lista!</button>
+        <h3 class="text-2xl font-bold">¡Tus deseos están listos!</h3>
+        <p class="text-slate-500 mt-2">Ya registraste todos tus regalos en tu tarjeta. Pulsa listo para verla.</p>
+        <button id="btn-listo" class="mt-6 w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl py-3">¡Listo, publicar mi tarjeta!</button>
       </div>
       <button id="btn-cancelar" type="button" class="mt-4 text-sm text-slate-400 hover:text-slate-600">Cancelar y volver</button>
     </section>
@@ -111,42 +116,46 @@
     <!-- Confirmación -->
     <section id="confirmacion" class="hidden step max-w-xl mx-auto bg-white border border-slate-100 rounded-3xl p-8 text-center soft-shadow">
       <div class="text-5xl mb-3">💝</div>
-      <h2 class="text-2xl font-bold">¡Lista publicada!</h2>
-      <p class="text-slate-500 mt-2">Tu lista ya aparece para que los demás participantes puedan consultarla.</p>
+      <h2 class="text-2xl font-bold">¡Tarjeta actualizada!</h2>
+      <p class="text-slate-500 mt-2">Todos tus deseos ya aparecen reunidos en tu tarjeta.</p>
       <button id="btn-ver-listas" class="mt-6 bg-rose-600 hover:bg-rose-700 text-white font-bold rounded-xl px-6 py-3">Ver listas de deseos</button>
     </section>
 
-    <!-- Listas públicas -->
+    <!-- Listas públicas: una tarjeta única por participante -->
     <section id="seccion-listas" class="mt-12">
       <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-5">
         <div>
           <p class="text-xs font-bold uppercase tracking-widest text-rose-500 mb-1">Todos participan</p>
-          <h2 class="text-2xl font-extrabold">Listas de deseos</h2>
-          <p class="text-slate-500 text-sm mt-1">Abre un nombre para descubrir qué regalos le gustaría recibir.</p>
+          <h2 class="text-2xl font-extrabold">Tarjetas de deseos</h2>
+          <p class="text-slate-500 text-sm mt-1">Cada tarjeta reúne todos los deseos de un participante.</p>
         </div>
         <div class="flex gap-2 self-start sm:self-auto">
           <button id="btn-compartir" class="text-sm font-semibold bg-rose-600 text-white hover:bg-rose-700 rounded-xl px-4 py-2.5">Compartir página ↗</button>
           <button id="btn-actualizar" class="text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl px-3 py-2.5" aria-label="Actualizar listas">↻</button>
         </div>
       </div>
-      <div class="mb-4">
+
+      <div class="mb-5">
         <input id="buscar-participante" type="search" placeholder="Buscar a alguien por su nombre..."
           class="w-full bg-white border border-slate-200 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-rose-200" />
       </div>
-      <div id="lista-participantes" class="space-y-3">
-        <div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando listas...</div>
+
+      <div id="lista-participantes" class="space-y-4">
+        <div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando tarjetas...</div>
       </div>
-      <p class="text-xs text-slate-400 mt-5 text-center">Al elegir un regalo, puedes marcarlo como reservado para evitar que otra persona elija el mismo.</p>
+
+      <p class="text-xs text-slate-400 mt-5 text-center">Al elegir un regalo, puedes marcarlo como elegido para evitar que otra persona compre el mismo.</p>
     </section>
+
     <footer class="text-center mt-12 pb-5 space-y-1">
       <p class="text-xs text-slate-400">Hecho para compartir buenos deseos. <span class="text-rose-400">♥</span></p>
       <p class="text-xs text-slate-500">Créditos: <span class="font-semibold text-slate-700">Miguel Aguilar (Charapo)</span></p>
     </footer>
   </main>
+
   <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 hidden z-50 bg-slate-900 text-white text-sm px-4 py-3 rounded-xl shadow-lg" role="status" aria-live="polite"></div>
 
 <script>
-  // IMPORTANTE: usa la URL raíz del proyecto y la clave anon/public, nunca service_role.
   const SUPABASE_URL = 'https://oxpwytatrkzdzmjvbehy.supabase.co';
   const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im94cHd5dGF0cmt6ZHptanZiZWh5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3ODQxNTMsImV4cCI6MjExMjM2MDE1M30.aM4hz2KbtRCkHYNHzgqnvTiYoqjMtD6qytAbyZhjn3g';
 
@@ -156,7 +165,16 @@
   let participanteActual = '';
   let cantidadDeseos = 3;
   let deseosGuardados = 0;
-  let participantesRenderizados = [];
+  let participantesExistentes = new Map(); // clave normalizada -> { nombreOriginal, total }
+
+  function normalizarNombre(texto) {
+    return String(texto || '')
+      .trim()
+      .replace(/\s+/g, ' ')
+      .toLocaleLowerCase('es')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
 
   function notificar(mensaje) {
     const toast = $('toast');
@@ -181,9 +199,28 @@
     if (paso) $(paso).classList.remove('hidden');
   }
 
+  // Detecta en tiempo real si el participante ya tiene una tarjeta creada
+  $('nombre-participante').addEventListener('input', (e) => {
+    const clave = normalizarNombre(e.target.value);
+    const aviso = $('aviso-existente');
+    if (clave && participantesExistentes.has(clave)) {
+      const info = participantesExistentes.get(clave);
+      aviso.textContent = `✨ "${info.nombreOriginal}" ya tiene una tarjeta con ${info.total} ${info.total === 1 ? 'deseo' : 'deseos'}. Los nuevos deseos se sumarán a esa misma tarjeta.`;
+      aviso.classList.remove('hidden');
+    } else {
+      aviso.classList.add('hidden');
+    }
+  });
+
   $('form-inicio').addEventListener('submit', (e) => {
     e.preventDefault();
-    participanteActual = $('nombre-participante').value.trim();
+    const ingresado = $('nombre-participante').value.trim().replace(/\s+/g, ' ');
+    const clave = normalizarNombre(ingresado);
+    // Si ya existe, conserva exactamente el mismo nombre registrado para unificar la tarjeta
+    participanteActual = participantesExistentes.has(clave)
+      ? participantesExistentes.get(clave).nombreOriginal
+      : ingresado;
+
     cantidadDeseos = Number($('cantidad-deseos').value);
     if (!participanteActual || !Number.isInteger(cantidadDeseos) || cantidadDeseos < 1 || cantidadDeseos > 10) return;
 
@@ -200,7 +237,7 @@
     limpiarError();
     actualizarPasoRegalo();
     cambiarPaso('paso-regalos');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   function actualizarPasoRegalo() {
@@ -266,23 +303,27 @@
   $('btn-listo').addEventListener('click', async () => {
     cambiarPaso('confirmacion');
     await cargarListas();
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   $('btn-ver-listas').addEventListener('click', () => {
-    $('seccion-listas').scrollIntoView({behavior: 'smooth'});
+    $('seccion-listas').scrollIntoView({ behavior: 'smooth' });
   });
 
   $('btn-cancelar').addEventListener('click', () => {
     cambiarPaso('paso-inicio');
-    window.scrollTo({top: 0, behavior: 'smooth'});
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
   $('btn-actualizar').addEventListener('click', cargarListas);
 
   $('btn-compartir').addEventListener('click', async () => {
     const url = window.location.href;
-    const datos = { title: 'Amigo Secreto Los de Siempre 2012', text: '¡Crea tu lista de deseos y descubre qué quieren los demás!', url };
+    const datos = {
+      title: 'Amigo Secreto Los de Siempre 2012',
+      text: '¡Crea tu lista de deseos y descubre qué quieren los demás!',
+      url
+    };
     try {
       if (navigator.share) {
         await navigator.share(datos);
@@ -298,7 +339,7 @@
   });
 
   $('buscar-participante').addEventListener('input', (e) => {
-    const termino = e.target.value.trim().toLocaleLowerCase('es');
+    const termino = normalizarNombre(e.target.value);
     document.querySelectorAll('#lista-participantes details').forEach(item => {
       item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
     });
@@ -306,7 +347,7 @@
 
   function escapar(valor) {
     return String(valor ?? '').replace(/[&<>"']/g, c => ({
-      '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[c]);
   }
 
@@ -319,7 +360,7 @@
 
   async function cargarListas() {
     const contenedor = $('lista-participantes');
-    contenedor.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando listas...</div>';
+    contenedor.innerHTML = '<div class="bg-white rounded-2xl p-6 text-center text-slate-400">Cargando tarjetas...</div>';
 
     const { data, error } = await db.from('regalos')
       .select('id, participante, titulo, enlace, notas, foto_url, reservado, created_at')
@@ -331,75 +372,38 @@
       return;
     }
 
+    // Agrupa por nombre normalizado para que todo quede en una sola tarjeta por persona
     const grupos = new Map();
     (data || []).forEach(regalo => {
-      const nombre = (regalo.participante || 'Sin nombre').trim();
-      if (!grupos.has(nombre)) grupos.set(nombre, []);
-      grupos.get(nombre).push(regalo);
+      const nombreVisible = (regalo.participante || 'Sin nombre').trim().replace(/\s+/g, ' ');
+      const clave = normalizarNombre(nombreVisible) || 'sin-nombre';
+      if (!grupos.has(clave)) {
+        grupos.set(clave, { nombre: nombreVisible, regalos: [] });
+      }
+      grupos.get(clave).regalos.push(regalo);
     });
+
+    participantesExistentes = new Map(
+      [...grupos.entries()].map(([clave, info]) => [clave, { nombreOriginal: info.nombre, total: info.regalos.length }])
+    );
 
     if (!grupos.size) {
-      contenedor.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-slate-500">Todavía no hay listas. ¡Sé el primero en compartir tus deseos! 🎁</div>';
+      contenedor.innerHTML = '<div class="bg-white rounded-2xl p-8 text-center text-slate-500">Todavía no hay tarjetas. ¡Sé el primero en compartir tus deseos! 🎁</div>';
       return;
     }
 
-    contenedor.innerHTML = [...grupos.entries()].sort((a,b) => a[0].localeCompare(b[0], 'es')).map(([nombre, regalos], indice) => {
-      const tarjetas = regalos.map(r => {
-        const foto = urlSegura(r.foto_url || '');
-        const enlace = urlSegura(r.enlace || '');
-        const reservado = Boolean(r.reservado);
-        return `
-          <article class="gift-card border border-slate-100 rounded-2xl overflow-hidden bg-white">
-            ${foto ? `<img src="${escapar(foto)}" alt="${escapar(r.titulo)}" class="w-full h-44 object-cover" loading="lazy">` : '<div class="h-24 bg-rose-50 flex items-center justify-center text-3xl">🎁</div>'}
-            <div class="p-4">
-              <div class="flex items-start justify-between gap-2">
-                <h4 class="font-bold">${escapar(r.titulo)}</h4>
-                ${reservado ? '<span class="shrink-0 text-xs bg-amber-100 text-amber-800 px-2 py-1 rounded-full">Elegido</span>' : ''}
-              </div>
-              ${r.notas ? `<p class="text-sm text-slate-500 mt-2">${escapar(r.notas)}</p>` : ''}
-              ${enlace ? `<a href="${escapar(enlace)}" target="_blank" rel="noopener noreferrer" class="inline-block text-sm font-semibold text-blue-600 hover:underline mt-3">Ver dónde comprar ↗</a>` : ''}
-              <button type="button" data-id="${escapar(r.id)}" data-reservado="${reservado ? 'true' : 'false'}"
-                class="btn-reserva mt-4 w-full rounded-xl py-2.5 text-sm font-bold ${reservado ? 'bg-slate-100 text-slate-600 hover:bg-slate-200' : 'bg-emerald-600 text-white hover:bg-emerald-700'}">
-                ${reservado ? 'Desmarcar como elegido' : 'Elegir este regalo'}
-              </button>
-            </div>
-          </article>`;
-      }).join('');
+    contenedor.innerHTML = [...grupos.entries()]
+      .sort((a, b) => a[1].nombre.localeCompare(b[1].nombre, 'es'))
+      .map(([clave, { nombre, regalos }], indice) => {
+        const elegidosCount = regalos.filter(r => r.reservado).length;
 
-      return `
-        <details data-nombre="${escapar(nombre.toLocaleLowerCase('es'))}" class="bg-white border border-slate-100 rounded-2xl soft-shadow overflow-hidden" ${indice === 0 ? 'open' : ''}>
-          <summary class="cursor-pointer list-none px-5 py-4 flex items-center justify-between gap-3 hover:bg-rose-50/50">
-            <div class="min-w-0">
-              <span class="font-bold text-lg">${escapar(nombre)}</span>
-              <span class="block text-sm text-slate-400">${regalos.length} ${regalos.length === 1 ? 'deseo' : 'deseos'}</span>
-            </div>
-            <span class="chevron text-slate-400 text-xl">⌄</span>
-          </summary>
-          <div class="border-t border-slate-100 p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">${tarjetas}</div>
-        </details>`;
-    }).join('');
+        const filasDeseos = regalos.map((r, idx) => {
+          const foto = urlSegura(r.foto_url || '');
+          const enlace = urlSegura(r.enlace || '');
+          const reservado = Boolean(r.reservado);
 
-    contenedor.querySelectorAll('.btn-reserva').forEach(boton => {
-      boton.addEventListener('click', () => cambiarReserva(boton.dataset.id, boton.dataset.reservado === 'true'));
-    });
-    const termino = $('buscar-participante').value.trim().toLocaleLowerCase('es');
-    contenedor.querySelectorAll('details').forEach(item => {
-      item.classList.toggle('hidden', !item.dataset.nombre.includes(termino));
-    });
-  }
-
-  async function cambiarReserva(id, estabaReservado) {
-    const nuevoEstado = !estabaReservado;
-    const { error } = await db.from('regalos').update({ reservado: nuevoEstado }).eq('id', id);
-    if (error) {
-      alert('No se pudo actualizar el regalo: ' + error.message);
-      return;
-    }
-    notificar(nuevoEstado ? 'Regalo marcado como elegido.' : 'El regalo vuelve a estar disponible.');
-    await cargarListas();
-  }
-
-  cargarListas();
-</script>
-</body>
-</html>
+          return `
+            <div class="py-4 first:pt-2 last:pb-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${reservado ? 'opacity-75' : ''}">
+              <div class="flex items-start gap-3.5 min-w-0">
+                ${foto
+                  ? `<a href="${escapar(foto)}" target="_blank" rel="noopener noreferrer" class="shrink-0">
